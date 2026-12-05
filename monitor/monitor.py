@@ -286,14 +286,163 @@ def evaluate(st: dict, mem: dict, t: datetime) -> tuple[str, list[dict]]:
         once("pause", 60, {"title": "⏸️ Mesin cuci tertahan",
                            "msg": f"Status '{STATE_ID[run]}' sudah {int(frozen)} menit. Cucian basah menunggu.",
                            "priority": "default", "tags": "pause_button"})
-    # --- done
-    if run == "END" and prev not in ("END", None):
-        alerts.append({"title": "✅ Cucian selesai", "msg": "Siklus selesai. Segera angkat cucian.",
-                       "priority": "default", "tags": "white_check_mark"})
+    # --- fill-loop sensor: initial detection/fill phase far longer than normal
+    det = mem.get("loop_sensor", {}).get("detect_min", 0)
+    if run == "DETECTING" and det >= LOOP_WARN_MIN and health == "OK":
+        health = "SLOW"
+        once("loop", 30, {"title": "💧 Isi air awal terlalu lama",
+                          "msg": f"Tahap deteksi/isi air sudah {int(det)} menit (normal < {LOOP_NORMAL_MIN} mnt). "
+                                 "Kemungkinan loop isi air ke laci deterjen: cek siphoning selang buang & busa.",
+                          "priority": "high", "tags": "droplet"})
 
     mem["run"] = run
     mem["frozen_min"] = round(frozen, 1)
     return health, alerts
+
+
+# ----------------------------------------------------------------------------- cycle tracking & energy
+LOOP_NORMAL_MIN = 10   # AI DD load sensing + first fill normally finishes well within this
+LOOP_WARN_MIN = 15
+# Estimated average electrical draw per stage (W) for FV1409D3V (label: wash 2000 W, dry 1500 W).
+# Override with env POWER_MODEL='{"RUNNING":500,...}'. The mobile app can recompute with its own model.
+POWER_W = {"DETECTING": 60, "RUNNING": 450, "RINSING": 120, "SPINNING": 350, "DRYING": 1250,
+           "COOL_DOWN": 150, "REFRESHING": 900, "PAUSE": 5, "RINSE_HOLD": 5, "ERROR": 5,
+           "END": 2, "INITIAL": 2, "RESERVED": 2, "SLEEP": 1, "POWER_OFF": 0.5}
+WATER_L = {"DETECTING": 1.5, "RUNNING": 0.6, "RINSING": 1.6, "SPINNING": 0.0, "DRYING": 0.35}  # L/min (est.)
+
+
+def power_model() -> dict:
+    m = dict(POWER_W)
+    try:
+        m.update(json.loads(env("POWER_MODEL") or "{}"))
+    except json.JSONDecodeError:
+        pass
+    return m
+
+
+def tariff() -> float:
+    return float(env("TARIFF_RP_KWH", "1444.70"))  # PLN R-1 1.300–2.200 VA (Q4-2026)
+
+
+def track_cycle(st: dict, mem: dict, t: datetime) -> list[dict]:
+    """Integrate stage minutes/energy/water between polls, detect start/finish/cancel/restart."""
+    alerts: list[dict] = []
+    pm = power_model()
+    run = st.get("runState", {}).get("currentState", "UNKNOWN")
+    tm = st.get("timer", {})
+    remain = tm.get("remainHour", 0) * 60 + tm.get("remainMinute", 0)
+    total = tm.get("totalHour", 0) * 60 + tm.get("totalMinute", 0)
+    prev = mem.get("run")
+    last_t = parse(mem.get("last_poll"))
+    dt = min((t - last_t).total_seconds() / 60, 15) if last_t else 0.0
+    cyc = mem.get("cycle")
+    in_cycle = {"PAUSE", "RINSE_HOLD", "ERROR"} | ACTIVE
+
+    # credit the elapsed interval to the state seen at the previous poll
+    if cyc and prev and dt > 0:
+        cyc["stage_min"][prev] = round(cyc["stage_min"].get(prev, 0) + dt, 2)
+        cyc["energy_wh"] = round(cyc["energy_wh"] + pm.get(prev, 5) * dt / 60, 1)
+        cyc["water_l"] = round(cyc["water_l"] + WATER_L.get(prev, 0) * dt, 1)
+    # standby energy outside cycles (for the monthly picture)
+    if not cyc and prev and dt > 0:
+        mem["standby_wh"] = round(mem.get("standby_wh", 0) + pm.get(prev, 1) * dt / 60, 2)
+
+    # start
+    if run in in_cycle and not cyc:
+        cycles = load("cycles.json", [])
+        last = cycles[0] if cycles else None
+        cyc = {"id": t.strftime("%Y%m%d-%H%M"), "start": iso(t), "program_min": total, "stage_min": {},
+               "energy_wh": 0.0, "water_l": 0.0, "max_detect_min": 0.0, "max_frozen_min": 0.0,
+               "anomalies": [], "health_seen": [], "first_state": run,
+               "partial": run not in ("DETECTING", "RUNNING")}  # monitor joined mid-cycle → energy undercounted
+        if last and last.get("outcome") == "dihentikan" and parse(last["end"]) and t - parse(last["end"]) < timedelta(minutes=20):
+            cyc["restart_of"] = last["id"]
+            cyc["anomalies"].append(f"Mulai ulang {int((t - parse(last['end'])).total_seconds() // 60)} mnt setelah siklus {last['id']} dihentikan")
+        mem["cycle"] = cyc
+
+    # loop sensor (initial detect/fill phase)
+    ls = mem.setdefault("loop_sensor", {})
+    if run == "DETECTING":
+        ls.setdefault("since", iso(t))
+        ls["detect_min"] = round((t - parse(ls["since"])).total_seconds() / 60, 1)
+    else:
+        if ls.get("since"):
+            ls["last_detect_min"] = ls.get("detect_min", 0)
+        ls.pop("since", None)
+        ls["detect_min"] = 0.0
+    d = ls.get("detect_min", 0)
+    ls["status"] = "LOOP" if d >= 20 else "WASPADA" if d >= LOOP_WARN_MIN else "PERHATIAN" if d >= LOOP_NORMAL_MIN else "NORMAL"
+    # timer-not-started: still at program total after the cycle has run a while
+    ls["timer_started"] = not (run in ACTIVE and total and remain >= total)
+
+    if cyc:
+        cyc["max_detect_min"] = max(cyc["max_detect_min"], d)
+        cyc["max_frozen_min"] = max(cyc["max_frozen_min"], mem.get("frozen_min") or 0)
+        cyc["program_min"] = max(cyc.get("program_min") or 0, total)
+        cyc["last_state"], cyc["last_remain"] = run, remain
+        if d >= LOOP_WARN_MIN and "loop" not in cyc.get("flags", []):
+            cyc.setdefault("flags", []).append("loop")
+            cyc["anomalies"].append(f"Isi air awal {int(d)} mnt (normal < {LOOP_NORMAL_MIN})")
+
+    # finish / cancel
+    if cyc and run not in in_cycle and run != "UNKNOWN":
+        dur = (t - parse(cyc["start"])).total_seconds() / 60
+        finished = run == "END" or (prev in ("DRYING", "SPINNING", "COOL_DOWN", "RINSING") and (cyc.get("last_remain") or 99) <= 3)
+        cyc.update(end=iso(t), duration_min=round(dur, 1), outcome="selesai" if finished else "dihentikan",
+                   end_state=run, stage_before_end=prev)
+        if not finished:
+            cyc["anomalies"].append(f"Dihentikan saat '{STATE_ID.get(prev, prev)}' setelah {int(dur)} mnt")
+        kwh = cyc["energy_wh"] / 1000
+        cyc["cost_rp"] = round(kwh * tariff())
+        cycles = load("cycles.json", [])
+        save("cycles.json", ([cyc] + cycles)[:200])
+        mem["cycle"] = None
+        mem["last_cycle"] = {k: cyc[k] for k in ("id", "outcome", "end", "duration_min", "energy_wh", "cost_rp")}
+        money = f"±{kwh:.2f} kWh ≈ Rp{cyc['cost_rp']:,}".replace(",", ".")
+        if finished:
+            alerts.append({"title": "✅ Cucian selesai",
+                           "msg": f"Durasi {int(dur)} mnt · {money} · air ±{int(cyc['water_l'])} L. Segera angkat cucian.",
+                           "priority": "default", "tags": "white_check_mark"})
+        else:
+            why = " Sebelumnya isi air awal terlalu lama → kemungkinan loop isi air." if "loop" in cyc.get("flags", []) else ""
+            alerts.append({"title": "⏹️ Siklus dihentikan sebelum selesai",
+                           "msg": f"Berhenti di tahap '{STATE_ID.get(prev, prev)}' setelah {int(dur)} mnt ({money}).{why}",
+                           "priority": "high", "tags": "stop_button"})
+    mem["last_poll"] = iso(t)
+    return alerts
+
+
+def energy_actuals(api: "ThinQ", dev_id: str, mem: dict, t: datetime) -> None:
+    """LG's own metered energy (historical, updated daily) — needs the 'Energy Consumption' token scope."""
+    if mem.get("energy_at") and t - parse(mem["energy_at"]) < timedelta(hours=6):
+        return
+    mem["energy_at"] = iso(t)
+    out = {"checked": iso(t)}
+    try:
+        prof = api._req("GET", f"/devices/energy/{dev_id}/profile") or {}
+        out["profile"] = prof
+        props = []
+        if isinstance(prof, dict):
+            for k in ("property", "properties", "energyProperty"):
+                v = prof.get(k)
+                if isinstance(v, list):
+                    props += [p if isinstance(p, str) else p.get("property") or p.get("name") for p in v]
+                elif isinstance(v, dict):
+                    props += list(v.keys())
+        props = [p for p in props if p] or ["totalEnergy"]
+        out["daily"], out["monthly"] = {}, {}
+        for p in props[:3]:
+            for period, start, fmt in (("DAY", t - timedelta(days=30), "%Y%m%d"), ("MONTH", t - timedelta(days=365), "%Y%m")):
+                try:
+                    r = api._req("GET", f"/devices/energy/{dev_id}/usage?property={p}&period={period}"
+                                        f"&startDate={start.strftime(fmt)}&endDate={(t - timedelta(days=1)).strftime(fmt)}")
+                    (out["daily"] if period == "DAY" else out["monthly"])[p] = r
+                except Exception as e:
+                    out.setdefault("errors", []).append(f"{p}/{period}: {e}")
+        out["ok"] = bool(out["daily"] or out["monthly"])
+    except Exception as e:
+        out.update(ok=False, error=str(e))
+    save("energy.json", out)
 
 
 # ----------------------------------------------------------------------------- commands
@@ -324,7 +473,10 @@ def poll_once(api: ThinQ) -> dict:
         st = api.state(dev["deviceId"])
         latency = round((time.monotonic() - t0) * 1000)
         mem["polls"] = mem.get("polls", 0) + 1
+        cyc_alerts = track_cycle(st, mem, t)
         health, alerts = evaluate(st, mem, t)
+        alerts = alerts + cyc_alerts
+        energy_actuals(api, dev["deviceId"], mem, t)
         mem["fail_count"] = 0
         run = st.get("runState", {}).get("currentState", "UNKNOWN")
         tm = st.get("timer", {})
@@ -351,6 +503,17 @@ def poll_once(api: ThinQ) -> dict:
             "reportable": dev["deviceInfo"].get("reportable"),
             "profile": mem.get("profile"),
             "api": {"base": api.base, "country": api.country, "latency_ms": latency, "polls": mem["polls"]},
+            "power_w_est": power_model().get(run, 5),
+            "power_model": power_model(),
+            "water_model": WATER_L,
+            "tariff_rp_kwh": tariff(),
+            "cycle": mem.get("cycle"),
+            "last_cycle": mem.get("last_cycle"),
+            "loop_sensor": mem.get("loop_sensor"),
+            "standby_wh": mem.get("standby_wh", 0),
+            "progress_rate": (round(((mem["cycle"].get("program_min") or 0) - (tm.get("remainHour", 0) * 60 + tm.get("remainMinute", 0)))
+                                    / max(1, (t - parse(mem["cycle"]["start"])).total_seconds() / 60), 2)
+                              if mem.get("cycle") and (t - parse(mem["cycle"]["start"])).total_seconds() > 300 else None),
             "raw": st,
         })
         for a in alerts:
@@ -361,7 +524,7 @@ def poll_once(api: ThinQ) -> dict:
             log = load("alerts.json", [])
             log = (alerts + log)[:100]
             save("alerts.json", log)
-        hist.append({"t": iso(t), "s": run, "r": status["remain_min"], "h": health,
+        hist.append({"t": iso(t), "s": run, "r": status["remain_min"], "h": health, "p": status["power_w_est"],
                      "rc": status["remote_control"], "e": [e["panel"] for e in status["errors"]]})
     except Exception as e:
         mem["fail_count"] = mem.get("fail_count", 0) + 1
