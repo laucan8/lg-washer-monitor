@@ -1,0 +1,36 @@
+name: monitor
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # GitHub may delay scheduled runs by several minutes
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: washer-data
+  cancel-in-progress: false
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      THINQ_PAT: ${{ secrets.THINQ_PAT }}
+      THINQ_COUNTRY: ${{ vars.THINQ_COUNTRY || 'ID' }}
+      THINQ_DEVICE_ID: ${{ vars.THINQ_DEVICE_ID }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      STUCK_MINUTES: ${{ vars.STUCK_MINUTES || '20' }}
+      DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      DATA_DIR: ${{ github.workspace }}/data
+      RUNNER: github-actions
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        run: test -n "$THINQ_PAT" || { echo "::error::Secret THINQ_PAT belum di-set"; exit 1; }
+      - run: .github/scripts/data.sh restore
+      - run: python3 monitor/monitor.py poll
+      - run: .github/scripts/data.sh publish
+      # GitHub disables cron workflows after 60 days without repo activity; this re-enables them.
+      - uses: liskin/gh-workflow-keepalive@v1

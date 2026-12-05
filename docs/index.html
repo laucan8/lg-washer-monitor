@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monitor Mesin Cuci LG</title>
+<meta name="theme-color" content="#191919">
+<style>
+:root{
+  --bg:#f4f4f2;--surface-1:#ffffff;--line:#e3e3e0;--text-primary:#191919;--text-secondary:#666666;
+  --series-1:#257de0;--good:#0aac23;--warning:#fbb315;--serious:#f18a59;--critical:#dc3c3d;--grid:#ececea;
+  --btn:#191919;--btn-text:#fff;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f0f0f;--surface-1:#191919;--line:#2c2c2c;--text-primary:#efefef;--text-secondary:#9c9c9c;
+  --series-1:#338ced;--grid:#262626;--btn:#efefef;--btn-text:#191919;
+}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text-primary)}
+main{max-width:860px;margin:0 auto;padding:16px 14px 48px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+h1{font-size:19px;margin:0;font-weight:650}
+.muted{color:var(--text-secondary);font-size:13px}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:14px;padding:4px 10px;border-radius:999px;border:1.5px solid currentColor}
+.stage{font-size:26px;font-weight:700;margin:8px 0 2px}
+.big{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;line-height:1}
+.big small{font-size:14px;font-weight:500;color:var(--text-secondary);display:block;margin-top:4px}
+.bar{height:8px;background:var(--grid);border-radius:4px;overflow:hidden;margin-top:14px}
+.bar>i{display:block;height:100%;background:var(--series-1);border-radius:4px;transition:width .4s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kv{background:var(--bg);border-radius:10px;padding:10px 12px}
+.kv b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.kv span{font-size:12px;color:var(--text-secondary)}
+h2{font-size:15px;margin:0 0 10px;font-weight:650}
+.err{border-left:4px solid var(--critical);padding:8px 12px;margin:6px 0;background:var(--bg);border-radius:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface-1);color:var(--text-primary);padding:9px 14px;border-radius:10px;cursor:pointer}
+button.primary{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
+button.danger{color:var(--critical);border-color:var(--critical)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.chart{position:relative}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap;display:none}
+.alert{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.alert:first-child{border-top:0}
+.alert time{color:var(--text-secondary);font-size:12px;min-width:92px}
+details summary{cursor:pointer;color:var(--text-secondary);font-size:13px}
+pre{font-size:12px;overflow:auto;background:var(--bg);padding:10px;border-radius:8px}
+input{font:inherit;width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text-primary)}
+.note{font-size:13px;padding:8px 12px;border-radius:8px;background:var(--bg);margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>🧺 Mesin Cuci LG</h1>
+    <span class="muted" id="updated">memuat…</span>
+  </header>
+
+  <section class="card">
+    <div class="hero">
+      <div>
+        <span class="badge" id="health">—</span>
+        <div class="stage" id="stage">—</div>
+        <div class="muted" id="stageRaw"></div>
+      </div>
+      <div class="big" id="remain">—<small>sisa waktu</small></div>
+    </div>
+    <div class="bar" role="progressbar" aria-label="Progres siklus"><i id="prog" style="width:0"></i></div>
+    <div id="errors"></div>
+    <div id="stale" class="note" hidden></div>
+  </section>
+
+  <section class="card">
+    <div class="grid">
+      <div class="kv"><span>Total program</span><b id="total">—</b></div>
+      <div class="kv"><span>Tidak ada progres</span><b id="frozen">—</b></div>
+      <div class="kv"><span>Remote control</span><b id="rc">—</b></div>
+      <div class="kv"><span>Mulai siklus</span><b id="start">—</b></div>
+      <div class="kv"><span>Delay end</span><b id="delay">—</b></div>
+      <div class="kv"><span>Jumlah siklus</span><b id="cycles">—</b></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Kontrol</h2>
+    <div class="btns">
+      <button class="primary" data-cmd="START">▶ Start</button>
+      <button data-cmd="STOP">⏸ Stop/Jeda</button>
+      <button data-cmd="WAKE_UP">⏻ Wake up</button>
+      <button class="danger" data-cmd="POWER_OFF">⏼ Matikan</button>
+      <button id="refresh">↻ Baca sekarang</button>
+    </div>
+    <div class="note" id="ctlNote">Perintah dikirim lewat GitHub Actions (±30–90 detik). Start/Stop hanya bisa jika tombol <b>Remote Start</b> di mesin sudah ditekan.</div>
+    <div class="note" id="lastCtl" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>Sisa waktu — 24 jam terakhir</h2>
+    <div class="chart" id="chart"></div>
+    <details style="margin-top:8px"><summary>Tabel data</summary><div id="table"></div></details>
+  </section>
+
+  <section class="card">
+    <h2>Riwayat notifikasi</h2>
+    <div id="alerts" class="muted">Belum ada.</div>
+  </section>
+
+  <section class="card">
+    <details id="settings">
+      <summary>⚙ Pengaturan & data mentah</summary>
+      <p class="muted">Untuk tombol kontrol: buat <b>fine-grained token</b> GitHub khusus repo ini dengan izin <b>Actions: Read and write</b>. Token disimpan hanya di browser ini.</p>
+      <input id="tok" type="password" placeholder="github_pat_…" autocomplete="off">
+      <div class="btns" style="margin-top:8px"><button id="saveTok" class="primary">Simpan</button><button id="clearTok">Hapus</button></div>
+      <p class="muted" id="repoInfo"></p>
+      <pre id="raw">—</pre>
+    </details>
+  </section>
+</main>
+
+<script>
+(() => {
+  // repo = <owner>.github.io/<repo>/  (override with ?repo=owner/name)
+  const qs = new URLSearchParams(location.search);
+  const owner = location.hostname.endsWith('github.io') ? location.hostname.split('.')[0] : 'laucan8';
+  const repoName = location.hostname.endsWith('github.io') ? location.pathname.split('/')[1] : 'lg-washer-monitor';
+  const REPO = qs.get('repo') || `${owner}/${repoName}`;
+  const $ = id => document.getElementById(id);
+  let token = '';
+  try { token = localStorage.getItem('lgwm_gh_token') || ''; } catch (e) {}
+  $('repoInfo').textContent = `Repo: ${REPO}`;
+
+  const HEALTH = {
+    OK:      {c:'var(--good)',     i:'✓',  t:'Normal'},
+    SLOW:    {c:'var(--serious)',  i:'⏱', t:'Lebih lama dari jadwal'},
+    STUCK:   {c:'var(--critical)', i:'🔁', t:'Macet / tidak maju'},
+    ERROR:   {c:'var(--critical)', i:'⚠', t:'Error'},
+    OFFLINE: {c:'var(--warning)',  i:'📡', t:'Tidak terbaca'},
+  };
+  const fmtMin = m => m == null ? '—' : (m >= 60 ? `${Math.floor(m/60)}j ${m%60}m` : `${m}m`);
+  const fmtTime = s => s ? new Date(s).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}) : '—';
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  async function getFile(name) {
+    if (token) {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${name}?ref=data&t=${Date.now()}`,
+        {headers:{Authorization:`Bearer ${token}`, Accept:'application/vnd.github.raw+json'}, cache:'no-store'});
+      if (r.ok) return r.json();
+    }
+    const r = await fetch(`https://raw.githubusercontent.com/${REPO}/data/${name}?t=${Date.now()}`, {cache:'no-store'});
+    if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+    return r.json();
+  }
+
+  function renderStatus(s) {
+    const h = HEALTH[s.health] || HEALTH.OFFLINE;
+    const b = $('health');
+    b.style.color = h.c; b.textContent = `${h.i} ${h.t}`;
+    $('stage').textContent = s.run_state_id || (s.health === 'OFFLINE' ? 'Tidak terhubung' : '—');
+    $('stageRaw').textContent = s.error_msg ? s.error_msg : (s.run_state || '');
+    $('remain').firstChild.nodeValue = fmtMin(s.remain_min);
+    const pct = s.total_min ? Math.max(0, Math.min(100, 100 * (1 - s.remain_min / s.total_min))) : 0;
+    $('prog').style.width = pct + '%';
+    $('total').textContent = fmtMin(s.total_min);
+    $('frozen').textContent = s.no_progress_min != null ? `${Math.round(s.no_progress_min)} mnt` : '—';
+    $('rc').textContent = s.remote_control == null ? '—' : (s.remote_control ? 'Aktif' : 'Nonaktif');
+    $('start').textContent = fmtTime(s.cycle_start);
+    $('delay').textContent = s.delay_end_min ? fmtMin(s.delay_end_min) : '—';
+    $('cycles').textContent = s.cycle_count ?? '—';
+    $('errors').innerHTML = (s.errors || []).map(e =>
+      `<div class="err"><b>⚠ ${esc(e.panel)} · ${esc(e.code)}</b><br>${esc(e.info)}</div>`).join('');
+    const age = (Date.now() - new Date(s.updated)) / 60000;
+    $('updated').textContent = `update ${fmtTime(s.updated)} (${Math.round(age)} mnt lalu)`;
+    const st = $('stale');
+    st.hidden = age < 15;
+    st.textContent = `Data berumur ${Math.round(age)} menit. Jadwal GitHub Actions bisa tertunda; tekan "Baca sekarang".`;
+    if (s.last_control) {
+      const c = s.last_control;
+      $('lastCtl').hidden = false;
+      $('lastCtl').textContent = `Perintah terakhir: ${c.cmd} pukul ${fmtTime(c.at)} — ${c.ok ? 'berhasil' : 'gagal: ' + c.error}`;
+    }
+    $('raw').textContent = JSON.stringify(s.raw || s, null, 2);
+  }
+
+  function renderChart(hist) {
+    const el = $('chart');
+    const cutoff = Date.now() - 24 * 3600e3;
+    const pts = hist.filter(h => new Date(h.t) >= cutoff).map(h => ({...h, x: +new Date(h.t)}));
+    $('table').innerHTML = '<table><tr><th>Waktu</th><th>Tahap</th><th>Sisa</th><th>Status</th></tr>' +
+      pts.slice(-60).reverse().map(p => `<tr><td>${fmtTime(p.t)}</td><td>${esc(p.s)}</td><td>${fmtMin(p.r)}</td><td>${esc(p.h)}</td></tr>`).join('') + '</table>';
+    if (pts.length < 2) { el.innerHTML = '<p class="muted">Data belum cukup untuk grafik.</p>'; return; }
+    const W = Math.max(300, el.clientWidth || 600), H = W < 500 ? 190 : 230, L = 48, R = 12, T = 12, B = 28;
+    const x0 = Math.min(...pts.map(p => p.x)), x1 = Math.max(...pts.map(p => p.x));
+    const ymax = Math.max(60, ...pts.map(p => p.r || 0));
+    const yStep = Math.ceil(ymax / 4 / 30) * 30, yTop = yStep * 4;
+    const X = v => L + (W - L - R) * (v - x0) / ((x1 - x0) || 1);
+    const Y = v => T + (H - T - B) * (1 - v / yTop);
+    let grid = '', d = '', pen = false, marks = '';
+    for (let v = 0; v <= yTop; v += yStep) {
+      grid += `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/>` +
+        `<text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${fmtMin(v)}</text>`;
+    }
+    const nx = W < 500 ? 3 : 4;
+    for (let i = 0; i <= nx; i++) {
+      const v = x0 + (x1 - x0) * i / nx;
+      grid += `<text x="${X(v)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--text-secondary)">${fmtTime(v)}</text>`;
+    }
+    for (const p of pts) {
+      if (p.r == null) { pen = false; continue; }
+      d += (pen ? 'L' : 'M') + X(p.x).toFixed(1) + ' ' + Y(p.r).toFixed(1);
+      pen = true;
+      if (p.h === 'STUCK' || p.h === 'ERROR')
+        marks += `<circle cx="${X(p.x)}" cy="${Y(p.r)}" r="4.5" fill="var(--critical)" stroke="var(--surface-1)" stroke-width="2"/>`;
+    }
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sisa waktu siklus terhadap waktu">${grid}
+      <path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>${marks}
+      <line id="xh" y1="${T}" y2="${H-B}" stroke="var(--text-secondary)" stroke-dasharray="3 3" visibility="hidden"/>
+      <rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent" id="hit"/></svg><div class="tip" id="tip"></div>`;
+    const svg = el.querySelector('svg'), tip = $('tip'), xh = $('xh');
+    const move = ev => {
+      const rect = svg.getBoundingClientRect();
+      const sx = (ev.clientX - rect.left) * W / rect.width;
+      const xv = x0 + (sx - L) / (W - L - R) * (x1 - x0);
+      let best = pts[0];
+      for (const p of pts) if (Math.abs(p.x - xv) < Math.abs(best.x - xv)) best = p;
+      xh.setAttribute('x1', X(best.x)); xh.setAttribute('x2', X(best.x)); xh.setAttribute('visibility', 'visible');
+      tip.style.display = 'block';
+      tip.innerHTML = `<b>${fmtTime(best.t)}</b> · ${esc(best.s)}<br>Sisa ${fmtMin(best.r)} · ${esc(best.h)}`;
+      const px = X(best.x) * rect.width / W;
+      tip.style.left = Math.min(Math.max(px - 60, 0), rect.width - 150) + 'px';
+      tip.style.top = '0px';
+    };
+    svg.addEventListener('pointermove', move);
+    svg.addEventListener('pointerleave', () => { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); });
+  }
+
+  function renderAlerts(list) {
+    if (!list.length) return;
+    $('alerts').classList.remove('muted');
+    $('alerts').innerHTML = list.slice(0, 20).map(a =>
+      `<div class="alert"><time>${new Date(a.at).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</time><div><b>${esc(a.title)}</b><br><span class="muted">${esc(a.msg)}</span></div></div>`).join('');
+  }
+
+  async function load() {
+    try { renderStatus(await getFile('status.json')); }
+    catch (e) { $('updated').textContent = 'belum ada data'; $('stage').textContent = 'Menunggu monitor pertama'; $('stageRaw').textContent = e.message; }
+    try { renderChart(await getFile('history.json')); } catch (e) {}
+    try { renderAlerts(await getFile('alerts.json')); } catch (e) {}
+  }
+
+  async function dispatch(workflow, inputs) {
+    if (!token) { $('settings').open = true; $('ctlNote').textContent = 'Isi token GitHub di Pengaturan dulu.'; return; }
+    const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
+      method: 'POST', headers: {Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json'},
+      body: JSON.stringify({ref: 'main', inputs})
+    });
+    $('ctlNote').textContent = r.ok
+      ? `Terkirim (${inputs.command || 'baca status'}). Data diperbarui dalam ±1 menit.`
+      : `Gagal (${r.status}). Cek token & izin Actions.`;
+    if (r.ok) [45, 90, 150].forEach(s => setTimeout(load, s * 1000));
+  }
+
+  let armed = null;
+  document.querySelectorAll('button[data-cmd]').forEach(b => b.addEventListener('click', () => {
+    const cmd = b.dataset.cmd;
+    if ((cmd === 'POWER_OFF' || cmd === 'STOP') && armed !== cmd) {
+      armed = cmd; $('ctlNote').textContent = `Tekan sekali lagi untuk konfirmasi ${cmd}.`;
+      setTimeout(() => { if (armed === cmd) armed = null; }, 5000); return;
+    }
+    armed = null; dispatch('control.yml', {command: cmd});
+  }));
+  $('refresh').addEventListener('click', () => dispatch('monitor.yml', {}));
+  $('tok').value = token ? '••••••••' : '';
+  $('saveTok').addEventListener('click', () => {
+    const v = $('tok').value.trim();
+    if (v && !v.startsWith('•')) { token = v; try { localStorage.setItem('lgwm_gh_token', v); } catch (e) {} }
+    $('tok').value = token ? '••••••••' : ''; load();
+  });
+  $('clearTok').addEventListener('click', () => { token = ''; try { localStorage.removeItem('lgwm_gh_token'); } catch (e) {} $('tok').value = ''; });
+
+  load();
+  setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>

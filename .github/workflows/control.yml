@@ -1,0 +1,33 @@
+name: control
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "Perintah ke mesin cuci"
+        required: true
+        type: choice
+        options: [START, STOP, WAKE_UP, POWER_OFF]
+permissions:
+  contents: write
+concurrency:
+  group: washer-data
+  cancel-in-progress: false
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      THINQ_PAT: ${{ secrets.THINQ_PAT }}
+      THINQ_COUNTRY: ${{ vars.THINQ_COUNTRY || 'ID' }}
+      THINQ_DEVICE_ID: ${{ vars.THINQ_DEVICE_ID }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DATA_DIR: ${{ github.workspace }}/data
+      RUNNER: github-actions
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: .github/scripts/data.sh restore
+      - run: python3 monitor/monitor.py control "${{ inputs.command }}" || echo "::warning::Perintah ditolak mesin (lihat status.json)"
+      - run: .github/scripts/data.sh publish
