@@ -23,7 +23,7 @@ jobs:
       STUCK_MINUTES: ${{ vars.STUCK_MINUTES || '20' }}
       TARIFF_RP_KWH: ${{ vars.TARIFF_RP_KWH || '1700' }}
       POWER_MODEL: ${{ vars.POWER_MODEL }}
-      DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/cuci/
       DATA_DIR: ${{ github.workspace }}/data
       RUNNER: github-actions
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
