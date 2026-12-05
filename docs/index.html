@@ -3,286 +3,480 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Monitor Mesin Cuci LG</title>
-<meta name="theme-color" content="#191919">
+<title>LG Washer · Monitor</title>
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='48' height='56' rx='10' fill='%23257de0'/%3E%3Ccircle cx='32' cy='36' r='14' fill='%230b0d12'/%3E%3Ccircle cx='32' cy='36' r='9' fill='%2366b3ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f4f2;--surface-1:#ffffff;--line:#e3e3e0;--text-primary:#191919;--text-secondary:#666666;
-  --series-1:#257de0;--good:#0aac23;--warning:#fbb315;--serious:#f18a59;--critical:#dc3c3d;--grid:#ececea;
-  --btn:#191919;--btn-text:#fff;
+  --bg:#0b0d12;--bg2:#10131a;--card:#151922;--card2:#1b2030;--line:#252b3a;--line2:#2f3648;
+  --tx:#eef1f7;--tx2:#9aa3b5;--tx3:#6b7489;
+  --accent:#338ced;--accent2:#66b3ff;--accent-soft:rgba(51,140,237,.14);
+  --good:#0aac23;--good-soft:rgba(10,172,35,.14);--warning:#fbb315;--warning-soft:rgba(251,179,21,.14);
+  --serious:#f18a59;--critical:#dc3c3d;--critical-soft:rgba(220,60,61,.15);
+  --grid:#20263342;--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.35);
+  --r:18px;--font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0f0f0f;--surface-1:#191919;--line:#2c2c2c;--text-primary:#efefef;--text-secondary:#9c9c9c;
-  --series-1:#338ced;--grid:#262626;--btn:#efefef;--btn-text:#191919;
+@media (prefers-color-scheme:light){:root{
+  --bg:#f3f5f9;--bg2:#eaedf3;--card:#ffffff;--card2:#f6f8fb;--line:#e3e7ee;--line2:#d5dbe5;
+  --tx:#141824;--tx2:#5b6476;--tx3:#8a93a5;--accent:#257de0;--accent2:#1b64be;--accent-soft:rgba(37,125,224,.10);
+  --grid:#e9edf3;--shadow:0 1px 2px rgba(20,24,36,.05),0 8px 24px rgba(20,24,36,.06);
 }}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text-primary)}
-main{max-width:860px;margin:0 auto;padding:16px 14px 48px}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
-h1{font-size:19px;margin:0;font-weight:650}
-.muted{color:var(--text-secondary);font-size:13px}
-.card{background:var(--surface-1);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
-.hero{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:14px;padding:4px 10px;border-radius:999px;border:1.5px solid currentColor}
-.stage{font-size:26px;font-weight:700;margin:8px 0 2px}
-.big{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;line-height:1}
-.big small{font-size:14px;font-weight:500;color:var(--text-secondary);display:block;margin-top:4px}
-.bar{height:8px;background:var(--grid);border-radius:4px;overflow:hidden;margin-top:14px}
-.bar>i{display:block;height:100%;background:var(--series-1);border-radius:4px;transition:width .4s}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.kv{background:var(--bg);border-radius:10px;padding:10px 12px}
-.kv b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
-.kv span{font-size:12px;color:var(--text-secondary)}
-h2{font-size:15px;margin:0 0 10px;font-weight:650}
-.err{border-left:4px solid var(--critical);padding:8px 12px;margin:6px 0;background:var(--bg);border-radius:6px}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface-1);color:var(--text-primary);padding:9px 14px;border-radius:10px;cursor:pointer}
-button.primary{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
-button.danger{color:var(--critical);border-color:var(--critical)}
-button:disabled{opacity:.45;cursor:not-allowed}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.5 var(--font);background:var(--bg);color:var(--tx);
+  background-image:radial-gradient(1200px 600px at 10% -10%,var(--accent-soft),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(102,179,255,.06),transparent 60%);background-attachment:fixed}
+main{max-width:1120px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 64px}
+.mono{font-family:var(--mono)}
+.tx2{color:var(--tx2)}.tx3{color:var(--tx3)}
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;padding:6px 2px 16px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,var(--accent),#1757ac);display:grid;place-items:center;box-shadow:0 6px 18px rgba(51,140,237,.35)}
+.top h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.01em}
+.top .sub{font-size:12.5px;color:var(--tx2)}
+.live{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--tx2);background:var(--card);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(10,172,35,.6);animation:pulse 2s infinite}
+.dot.stale{background:var(--warning);animation:none}.dot.off{background:var(--critical);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(10,172,35,0)}100%{box-shadow:0 0 0 0 rgba(10,172,35,0)}}
+/* layout */
+.grid{display:grid;gap:14px}
+.g-hero{grid-template-columns:1fr}
+@media(min-width:900px){.g-main{grid-template-columns:1.35fr 1fr}.g-hero{grid-template-columns:auto 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);min-width:0}
+.card h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2);margin:0 0 14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card h2 .count{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600;color:var(--tx3)}
+/* hero */
+.hero{padding:22px;position:relative;overflow:hidden}
+.ringwrap{position:relative;width:236px;height:236px;margin:0 auto}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{stroke:var(--line)}.ring-fg{stroke:url(#rg);transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.door{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--card2),var(--bg2) 70%);border:6px solid var(--line2);display:grid;place-items:center;overflow:hidden}
+.water{position:absolute;left:-50%;width:200%;height:200%;top:72%;background:linear-gradient(180deg,rgba(102,179,255,.35),rgba(37,125,224,.55));border-radius:42%;animation:spin 7s linear infinite;opacity:0;transition:opacity .6s,top .8s}
+.active .water{opacity:1}.spin .water{animation-duration:1.2s}.drying .water{background:linear-gradient(180deg,rgba(241,138,89,.25),rgba(251,179,21,.35))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ringtext{position:relative;text-align:center;z-index:1}
+.ringtext .v{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.ringtext .l{font-size:12px;color:var(--tx2);margin-top:6px}
+.ringtext .eta{font-size:13px;font-weight:600;margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;background:var(--good-soft);color:var(--good)}
+.badge.warn{background:var(--warning-soft);color:var(--warning)}.badge.crit{background:var(--critical-soft);color:var(--critical)}.badge.ser{background:rgba(241,138,89,.15);color:var(--serious)}
+.stage{font-size:32px;font-weight:800;letter-spacing:-.02em;margin:12px 0 2px;line-height:1.1}
+.stage-sub{color:var(--tx2);font-size:13.5px}
+.steps{display:flex;gap:6px;margin:20px 0 4px}
+.step{flex:1;min-width:0}
+.step i{display:block;height:6px;border-radius:3px;background:var(--line)}
+.step.done i{background:var(--accent)}.step.now i{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px rgba(51,140,237,.6)}
+.step span{display:block;font-size:11px;color:var(--tx3);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step.now span{color:var(--tx);font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.fact{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.fact b{display:block;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.fact span{font-size:11.5px;color:var(--tx2)}
+/* banner */
+.banner{display:none;border-radius:var(--r);padding:16px 18px;margin-bottom:14px;border:1px solid var(--critical);background:var(--critical-soft)}
+.banner.show{display:block}.banner h3{margin:0 0 4px;font-size:16px}.banner ol{margin:8px 0 0;padding-left:20px;color:var(--tx2);font-size:13.5px}
+.banner.warn{border-color:var(--warning);background:var(--warning-soft)}
+/* sensors */
+.sensors{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.s{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 13px;position:relative;min-width:0}
+.s .ic{font-size:16px;opacity:.9}
+.s .k{font-size:11.5px;color:var(--tx2);margin-top:6px}
+.s .val{font-size:17px;font-weight:700;margin-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s .f{font-family:var(--mono);font-size:10px;color:var(--tx3);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter{height:5px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px;background:var(--accent);transition:width .6s}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.pill.on{background:var(--good-soft);color:var(--good)}.pill.offp{background:var(--line);color:var(--tx2)}
+/* diag */
+.diag{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.d{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.d .code{font-family:var(--mono);font-weight:600;font-size:12px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--good-soft);color:var(--good);flex:none}
+.d.bad{border-color:var(--critical);background:var(--critical-soft)}.d.bad .code{background:var(--critical);color:#fff}
+.d .n{font-size:12.5px;font-weight:600;line-height:1.25}.d .st{font-size:11px;color:var(--tx2)}
+/* chart */
 .chart{position:relative}
-svg{display:block;width:100%;height:auto;overflow:visible}
-.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap;display:none}
-.alert{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
-.alert:first-child{border-top:0}
-.alert time{color:var(--text-secondary);font-size:12px;min-width:92px}
-details summary{cursor:pointer;color:var(--text-secondary);font-size:13px}
-pre{font-size:12px;overflow:auto;background:var(--bg);padding:10px;border-radius:8px}
-input{font:inherit;width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text-primary)}
-.note{font-size:13px;padding:8px 12px;border-radius:8px;background:var(--bg);margin-top:10px}
-table{border-collapse:collapse;width:100%;font-size:12px}td,th{text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:7px 10px;font-size:12px;box-shadow:var(--shadow);white-space:nowrap;display:none;z-index:3}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--tx2);margin-top:8px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:3px;border-radius:2px;background:var(--accent);display:inline-block}
+.swd{width:9px;height:9px;border-radius:50%;background:var(--critical);display:inline-block}
+/* controls */
+.ctl{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+button{font:inherit;font-weight:700;font-size:14px;border:1px solid var(--line2);background:var(--card2);color:var(--tx);padding:13px 14px;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s,background .2s,border-color .2s}
+button:hover{border-color:var(--accent)}button:active{transform:scale(.98)}
+button.primary{background:linear-gradient(145deg,var(--accent),#1757ac);border-color:transparent;color:#fff}
+button.danger{color:var(--critical)}button.armed{background:var(--critical);color:#fff;border-color:var(--critical)}
+button.ghost{background:transparent}
+button:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:12.5px;color:var(--tx2);margin-top:12px;line-height:1.5}
+.note b{color:var(--tx)}
+.rcbar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);margin-bottom:12px;font-size:13px}
+/* alerts */
+.tl{position:relative;padding-left:18px}
+.tl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ev{position:relative;padding:0 0 14px}
+.ev:before{content:"";position:absolute;left:-17px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--card)}
+.ev.crit:before{background:var(--critical)}.ev.ok:before{background:var(--good)}
+.ev time{font-size:11.5px;color:var(--tx3)}.ev b{display:block;font-size:13.5px}.ev p{margin:2px 0 0;font-size:12.5px;color:var(--tx2)}
+/* spec */
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:13px}
+.spec div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:6px 0}
+.spec span{color:var(--tx2)}.spec b{font-weight:600;text-align:right}
+/* misc */
+details summary{cursor:pointer;color:var(--tx2);font-size:13px;font-weight:600;list-style:none}
+details summary::-webkit-details-marker{display:none}
+pre{font-family:var(--mono);font-size:11.5px;overflow:auto;background:var(--bg2);border:1px solid var(--line);padding:12px;border-radius:12px;max-height:340px}
+input{font:inherit;width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx)}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}th{color:var(--tx2);font-weight:600}
+.skel{color:var(--tx3)}
+footer{text-align:center;color:var(--tx3);font-size:12px;margin-top:22px}
+footer a{color:var(--tx2)}
+@media(max-width:520px){.spec{grid-template-columns:1fr}.top .sub{display:none}.card{padding:15px}.stage{font-size:26px}.facts{grid-template-columns:repeat(3,1fr)}.fact b{font-size:16px}.ringwrap{width:210px;height:210px}.ringtext .v{font-size:38px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <h1>🧺 Mesin Cuci LG</h1>
-    <span class="muted" id="updated">memuat…</span>
-  </header>
+  <div class="top">
+    <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="2" width="18" height="20" rx="4" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="13.5" r="5" stroke="#fff" stroke-width="1.8"/><circle cx="7" cy="5.5" r="1" fill="#fff"/></svg></div>
+    <div><h1 id="title">Mesin Cuci LG</h1><div class="sub" id="subtitle">FV1409D3V · Washer-Dryer 9/6 kg</div></div>
+    <div class="live"><i class="dot" id="dot"></i><span id="updated">memuat…</span></div>
+  </div>
 
-  <section class="card">
-    <div class="hero">
-      <div>
-        <span class="badge" id="health">—</span>
-        <div class="stage" id="stage">—</div>
-        <div class="muted" id="stageRaw"></div>
+  <div class="banner" id="banner"></div>
+
+  <div class="grid g-main">
+    <!-- HERO -->
+    <section class="card hero">
+      <div class="grid g-hero" style="align-items:center;gap:22px">
+        <div class="ringwrap" id="drum">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#66b3ff"/><stop offset="1" stop-color="#257de0"/></linearGradient></defs>
+            <circle class="ring-bg" cx="60" cy="60" r="54" fill="none" stroke-width="7"/>
+            <circle class="ring-fg" id="ring" cx="60" cy="60" r="54" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3"/>
+          </svg>
+          <div class="door"><div class="water"></div>
+            <div class="ringtext"><div class="v" id="remain">—</div><div class="l">sisa waktu</div><div class="eta" id="eta"></div></div>
+          </div>
+        </div>
+        <div>
+          <span class="badge" id="health">—</span>
+          <div class="stage" id="stage">Memuat status…</div>
+          <div class="stage-sub" id="stageSub">&nbsp;</div>
+          <div class="steps" id="steps"></div>
+          <div class="facts">
+            <div class="fact"><span>Total program</span><b id="fTotal">—</b></div>
+            <div class="fact"><span>Berjalan</span><b id="fElapsed">—</b></div>
+            <div class="fact"><span>Progres</span><b id="fPct">—</b></div>
+          </div>
+        </div>
       </div>
-      <div class="big" id="remain">—<small>sisa waktu</small></div>
-    </div>
-    <div class="bar" role="progressbar" aria-label="Progres siklus"><i id="prog" style="width:0"></i></div>
-    <div id="errors"></div>
-    <div id="stale" class="note" hidden></div>
+    </section>
+
+    <!-- CONTROL -->
+    <section class="card">
+      <h2>🎛️ Kontrol jarak jauh</h2>
+      <div class="rcbar"><span id="rcPill" class="pill offp">—</span><span id="rcText" class="tx2">Status remote control</span></div>
+      <div class="ctl">
+        <button class="primary" data-cmd="START">▶ Start</button>
+        <button data-cmd="STOP">⏸ Stop / Jeda</button>
+        <button data-cmd="WAKE_UP">☀ Wake up</button>
+        <button class="danger" data-cmd="POWER_OFF">⏻ Matikan</button>
+      </div>
+      <button class="ghost" id="refresh" style="width:100%;margin-top:10px">↻ Baca status sekarang</button>
+      <div class="note" id="ctlNote">Perintah dijalankan lewat GitHub Actions (±30–90 detik). <b>Start/Stop</b> hanya diterima setelah tombol <b>Remote Start</b> di mesin ditekan.</div>
+      <div class="note" id="lastCtl" hidden></div>
+    </section>
+  </div>
+
+  <!-- SENSORS -->
+  <section class="card" style="margin-top:14px">
+    <h2>📡 Semua sensor & data mesin <span class="count" id="sCount"></span></h2>
+    <div class="sensors" id="sensors"><div class="skel">Memuat…</div></div>
   </section>
 
-  <section class="card">
-    <div class="grid">
-      <div class="kv"><span>Total program</span><b id="total">—</b></div>
-      <div class="kv"><span>Tidak ada progres</span><b id="frozen">—</b></div>
-      <div class="kv"><span>Remote control</span><b id="rc">—</b></div>
-      <div class="kv"><span>Mulai siklus</span><b id="start">—</b></div>
-      <div class="kv"><span>Delay end</span><b id="delay">—</b></div>
-      <div class="kv"><span>Jumlah siklus</span><b id="cycles">—</b></div>
-    </div>
-  </section>
+  <div class="grid g-main" style="margin-top:14px">
+    <section class="card">
+      <h2>📈 Sisa waktu · 24 jam <span class="count" id="hCount"></span></h2>
+      <div class="chart" id="chart"><div class="skel">Memuat…</div></div>
+      <div class="legend"><span><i class="sw"></i>Sisa waktu (menit)</span><span><i class="swd"></i>Macet / error terdeteksi</span></div>
+      <details style="margin-top:12px"><summary>▸ Lihat tabel data</summary><div id="table" style="max-height:280px;overflow:auto;margin-top:8px"></div></details>
+    </section>
+    <section class="card">
+      <h2>🩺 Diagnosa sensor error <span class="count" id="dCount"></span></h2>
+      <div class="diag" id="diag"><div class="skel">Memuat…</div></div>
+      <div class="note">Sensor yang dipantau LG untuk model ini. Hijau = normal. Kalau ada yang merah, penjelasan dan langkahnya muncul di banner atas.</div>
+    </section>
+  </div>
 
-  <section class="card">
-    <h2>Kontrol</h2>
-    <div class="btns">
-      <button class="primary" data-cmd="START">▶ Start</button>
-      <button data-cmd="STOP">⏸ Stop/Jeda</button>
-      <button data-cmd="WAKE_UP">⏻ Wake up</button>
-      <button class="danger" data-cmd="POWER_OFF">⏼ Matikan</button>
-      <button id="refresh">↻ Baca sekarang</button>
-    </div>
-    <div class="note" id="ctlNote">Perintah dikirim lewat GitHub Actions (±30–90 detik). Start/Stop hanya bisa jika tombol <b>Remote Start</b> di mesin sudah ditekan.</div>
-    <div class="note" id="lastCtl" hidden></div>
-  </section>
+  <div class="grid g-main" style="margin-top:14px">
+    <section class="card">
+      <h2>🔔 Riwayat notifikasi</h2>
+      <div id="alerts" class="tx3">Belum ada notifikasi.</div>
+    </section>
+    <section class="card">
+      <h2>🧾 Spesifikasi & koneksi</h2>
+      <div class="spec" id="spec"></div>
+    </section>
+  </div>
 
-  <section class="card">
-    <h2>Sisa waktu — 24 jam terakhir</h2>
-    <div class="chart" id="chart"></div>
-    <details style="margin-top:8px"><summary>Tabel data</summary><div id="table"></div></details>
-  </section>
-
-  <section class="card">
-    <h2>Riwayat notifikasi</h2>
-    <div id="alerts" class="muted">Belum ada.</div>
-  </section>
-
-  <section class="card">
+  <section class="card" style="margin-top:14px">
     <details id="settings">
-      <summary>⚙ Pengaturan & data mentah</summary>
-      <p class="muted">Untuk tombol kontrol: buat <b>fine-grained token</b> GitHub khusus repo ini dengan izin <b>Actions: Read and write</b>. Token disimpan hanya di browser ini.</p>
+      <summary>⚙ Pengaturan, token kontrol & data mentah API</summary>
+      <p class="note">Tombol kontrol butuh <b>fine-grained token GitHub</b> yang hanya untuk repo ini, dengan izin <b>Actions: Read and write</b>. Token disimpan di browser ini saja.</p>
       <input id="tok" type="password" placeholder="github_pat_…" autocomplete="off">
-      <div class="btns" style="margin-top:8px"><button id="saveTok" class="primary">Simpan</button><button id="clearTok">Hapus</button></div>
-      <p class="muted" id="repoInfo"></p>
+      <div class="ctl" style="margin-top:10px"><button id="saveTok" class="primary">Simpan token</button><button id="clearTok">Hapus</button></div>
+      <p class="note mono" id="repoInfo"></p>
       <pre id="raw">—</pre>
     </details>
   </section>
+  <footer>Data dari LG ThinQ Connect API · dipantau tiap ±5 menit oleh GitHub Actions · <a href="#" id="repoLink">repo</a></footer>
 </main>
 
 <script>
 (() => {
-  // repo = <owner>.github.io/<repo>/  (override with ?repo=owner/name)
   const qs = new URLSearchParams(location.search);
-  const owner = location.hostname.endsWith('github.io') ? location.hostname.split('.')[0] : 'laucan8';
-  const repoName = location.hostname.endsWith('github.io') ? location.pathname.split('/')[1] : 'lg-washer-monitor';
-  const REPO = qs.get('repo') || `${owner}/${repoName}`;
+  const onPages = location.hostname.endsWith('github.io');
+  const REPO = qs.get('repo') || (onPages ? `${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}` : 'laucan8/lg-washer-monitor');
   const $ = id => document.getElementById(id);
-  let token = '';
-  try { token = localStorage.getItem('lgwm_gh_token') || ''; } catch (e) {}
-  $('repoInfo').textContent = `Repo: ${REPO}`;
+  let token = ''; try { token = localStorage.getItem('lgwm_gh_token') || ''; } catch (e) {}
+  $('repoInfo').textContent = `repo: ${REPO}`;
+  $('repoLink').href = `https://github.com/${REPO}`;
 
   const HEALTH = {
-    OK:      {c:'var(--good)',     i:'✓',  t:'Normal'},
-    SLOW:    {c:'var(--serious)',  i:'⏱', t:'Lebih lama dari jadwal'},
-    STUCK:   {c:'var(--critical)', i:'🔁', t:'Macet / tidak maju'},
-    ERROR:   {c:'var(--critical)', i:'⚠', t:'Error'},
-    OFFLINE: {c:'var(--warning)',  i:'📡', t:'Tidak terbaca'},
+    OK:{cls:'',i:'●',t:'Normal'}, SLOW:{cls:'ser',i:'⏱',t:'Lebih lama dari jadwal'},
+    STUCK:{cls:'crit',i:'⟳',t:'Macet, tidak maju'}, ERROR:{cls:'crit',i:'⚠',t:'Error'}, OFFLINE:{cls:'warn',i:'⦸',t:'Tidak terbaca'},
   };
-  const fmtMin = m => m == null ? '—' : (m >= 60 ? `${Math.floor(m/60)}j ${m%60}m` : `${m}m`);
+  const STAGES = [['DETECTING','Deteksi'],['RUNNING','Cuci'],['RINSING','Bilas'],['SPINNING','Peras'],['DRYING','Kering'],['END','Selesai']];
+  const ACTIVE = ['DETECTING','RUNNING','RINSING','SPINNING','DRYING','COOL_DOWN','REFRESHING'];
+  const ERR = {
+    WATER_SUPPLY_ERROR:['IE','Suplai air'], WATER_LEVEL_SENSOR_ERROR:['PE','Sensor level air'], WATER_DRAIN_ERROR:['OE','Pembuangan'],
+    OVERFILL_ERROR:['FE','Kelebihan air'], OUT_OF_BALANCE_ERROR:['UE','Keseimbangan'], DOOR_OPEN_ERROR:['dE','Pintu terbuka'],
+    UNABLE_TO_LOCK_ERROR:['dE','Kunci pintu'], TEMPERATURE_SENSOR_ERROR:['tE','Sensor suhu'], LOCKED_MOTOR_ERROR:['LE','Motor'], POWER_FAIL_ERROR:['PF','Listrik'],
+  };
+  const fmtMin = m => m == null ? '—' : (m >= 60 ? `${Math.floor(m/60)}j ${String(m%60).padStart(2,'0')}m` : `${m}m`);
   const fmtTime = s => s ? new Date(s).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}) : '—';
+  const fmtDT = s => s ? new Date(s).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}) : '—';
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   async function getFile(name) {
     if (token) {
-      const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${name}?ref=data&t=${Date.now()}`,
-        {headers:{Authorization:`Bearer ${token}`, Accept:'application/vnd.github.raw+json'}, cache:'no-store'});
-      if (r.ok) return r.json();
+      try {
+        const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${name}?ref=data&t=${Date.now()}`,
+          {headers:{Authorization:`Bearer ${token}`, Accept:'application/vnd.github.raw+json'}, cache:'no-store'});
+        if (r.ok) return r.json();
+      } catch (e) {}
     }
     const r = await fetch(`https://raw.githubusercontent.com/${REPO}/data/${name}?t=${Date.now()}`, {cache:'no-store'});
     if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
     return r.json();
   }
 
+  function banner(s) {
+    const b = $('banner'); b.className = 'banner';
+    if (s.health === 'ERROR') {
+      b.classList.add('show');
+      b.innerHTML = `<h3>⚠ Mesin melaporkan error</h3>` + (s.errors||[]).map(e => `<div><b>${esc(e.panel)}</b> · ${esc(e.info)}</div>`).join('');
+    } else if (s.health === 'STUCK') {
+      b.classList.add('show');
+      b.innerHTML = `<h3>⟳ Tahap "${esc(s.run_state_id)}" tidak maju ${Math.round(s.no_progress_min)} menit</h3>
+        <div class="tx2" style="font-size:13.5px">Pola ini sama dengan loop isi air. Cek berurutan:</div>
+        <ol><li>Saat mesin mengisi air, angkat ujung selang buang lebih tinggi dari mesin. Kalau timer jalan lagi, berarti siphoning: pasang selang di ketinggian 60–100 cm dengan celah udara.</li>
+        <li>Banyak busa di laci? Pakai deterjen front loader dengan dosis kecil, lalu jalankan Rinse+Spin.</li>
+        <li>Kalau keduanya bukan penyebab: jalankan Smart Diagnosis di aplikasi ThinQ dan hubungi servis (sensor/selang tekanan).</li></ol>`;
+    } else if (s.health === 'SLOW') {
+      b.classList.add('show','warn'); b.innerHTML = `<h3>⏱ Siklus berjalan lebih lama dari jadwal</h3><div class="tx2">Berjalan ${fmtMin(s.cycle_elapsed_min)} dari program ${fmtMin(s.total_min)}.</div>`;
+    } else if (s.health === 'OFFLINE') {
+      b.classList.add('show','warn'); b.innerHTML = `<h3>⦸ Status mesin tidak terbaca</h3><div class="tx2">${esc(s.error_msg||'')}</div>`;
+    }
+  }
+
   function renderStatus(s) {
     const h = HEALTH[s.health] || HEALTH.OFFLINE;
-    const b = $('health');
-    b.style.color = h.c; b.textContent = `${h.i} ${h.t}`;
+    const hb = $('health'); hb.className = 'badge ' + h.cls; hb.textContent = `${h.i} ${h.t}`;
+    const run = s.run_state || '';
     $('stage').textContent = s.run_state_id || (s.health === 'OFFLINE' ? 'Tidak terhubung' : '—');
-    $('stageRaw').textContent = s.error_msg ? s.error_msg : (s.run_state || '');
-    $('remain').firstChild.nodeValue = fmtMin(s.remain_min);
-    const pct = s.total_min ? Math.max(0, Math.min(100, 100 * (1 - s.remain_min / s.total_min))) : 0;
-    $('prog').style.width = pct + '%';
-    $('total').textContent = fmtMin(s.total_min);
-    $('frozen').textContent = s.no_progress_min != null ? `${Math.round(s.no_progress_min)} mnt` : '—';
-    $('rc').textContent = s.remote_control == null ? '—' : (s.remote_control ? 'Aktif' : 'Nonaktif');
-    $('start').textContent = fmtTime(s.cycle_start);
-    $('delay').textContent = s.delay_end_min ? fmtMin(s.delay_end_min) : '—';
-    $('cycles').textContent = s.cycle_count ?? '—';
-    $('errors').innerHTML = (s.errors || []).map(e =>
-      `<div class="err"><b>⚠ ${esc(e.panel)} · ${esc(e.code)}</b><br>${esc(e.info)}</div>`).join('');
+    $('stageSub').textContent = s.health === 'OFFLINE' ? (s.error_msg || '') :
+      (ACTIVE.includes(run) ? `Mulai ${fmtTime(s.cycle_start)} · tanpa progres ${Math.round(s.no_progress_min||0)} mnt` : (run === 'END' ? 'Siklus selesai, angkat cucian.' : 'Mesin tidak sedang mencuci.'));
+    if (s.device) $('title').textContent = s.device.alias && s.device.alias !== 'Washer' ? s.device.alias : 'Mesin Cuci LG';
+    // ring
+    const pct = s.total_min ? Math.max(0, Math.min(1, 1 - s.remain_min / s.total_min)) : (run === 'END' ? 1 : 0);
+    $('ring').style.strokeDashoffset = (339.3 * (1 - pct)).toFixed(1);
+    $('remain').textContent = ACTIVE.includes(run) || run === 'PAUSE' || run === 'RINSE_HOLD' ? fmtMin(s.remain_min) : (run === 'END' ? '✓' : '—');
+    $('eta').textContent = s.eta ? `selesai ±${fmtTime(s.eta)}` : '';
+    const drum = $('drum'); drum.className = 'ringwrap' + (ACTIVE.includes(run) ? ' active' : '') + (run === 'SPINNING' ? ' spin' : '') + (run === 'DRYING' || run === 'COOL_DOWN' ? ' drying' : '');
+    // steps
+    const idx = STAGES.findIndex(x => x[0] === run);
+    $('steps').innerHTML = STAGES.map((x, i) => `<div class="step ${idx > i || run === 'END' ? 'done' : ''} ${idx === i ? 'now' : ''}"><i></i><span>${x[1]}</span></div>`).join('');
+    $('fTotal').textContent = fmtMin(s.total_min);
+    $('fElapsed').textContent = fmtMin(s.cycle_elapsed_min);
+    $('fPct').textContent = s.total_min ? Math.round(pct * 100) + '%' : '—';
+    // live
     const age = (Date.now() - new Date(s.updated)) / 60000;
-    $('updated').textContent = `update ${fmtTime(s.updated)} (${Math.round(age)} mnt lalu)`;
-    const st = $('stale');
-    st.hidden = age < 15;
-    st.textContent = `Data berumur ${Math.round(age)} menit. Jadwal GitHub Actions bisa tertunda; tekan "Baca sekarang".`;
+    $('updated').textContent = `${fmtTime(s.updated)} · ${age < 1 ? 'baru saja' : Math.round(age) + ' mnt lalu'}`;
+    $('dot').className = 'dot' + (s.health === 'OFFLINE' ? ' off' : age > 15 ? ' stale' : '');
+    // remote control
+    const rc = s.remote_control;
+    $('rcPill').className = 'pill ' + (rc ? 'on' : 'offp'); $('rcPill').textContent = rc ? 'AKTIF' : 'NONAKTIF';
+    $('rcText').textContent = rc ? 'Mesin menerima perintah Start/Stop dari jarak jauh.' : 'Tekan Remote Start di mesin agar Start/Stop bisa dipakai.';
     if (s.last_control) {
-      const c = s.last_control;
-      $('lastCtl').hidden = false;
-      $('lastCtl').textContent = `Perintah terakhir: ${c.cmd} pukul ${fmtTime(c.at)} — ${c.ok ? 'berhasil' : 'gagal: ' + c.error}`;
+      const c = s.last_control; $('lastCtl').hidden = false;
+      $('lastCtl').innerHTML = `Perintah terakhir: <b>${esc(c.cmd)}</b> · ${fmtDT(c.at)} · ${c.ok ? '✅ diterima' : '❌ ' + esc(c.error)}`;
     }
-    $('raw').textContent = JSON.stringify(s.raw || s, null, 2);
+    banner(s);
+    renderSensors(s, age);
+    renderDiag(s);
+    renderSpec(s);
+    $('raw').textContent = JSON.stringify({state: s.raw, profile: s.profile, monitor: {health: s.health, no_progress_min: s.no_progress_min, api: s.api}}, null, 2);
+  }
+
+  function renderSensors(s, age) {
+    const prof = (s.profile && s.profile.properties) || {};
+    const frozen = s.no_progress_min || 0, thr = s.stuck_threshold_min || 20;
+    const ops = (prof['operation.washerOperationMode'] && prof['operation.washerOperationMode'].value && prof['operation.washerOperationMode'].value.w) || [];
+    const cards = [
+      ['🌀','Tahap siklus', s.run_state_id || '—', 'runState.currentState', s.run_state],
+      ['⏳','Sisa waktu', fmtMin(s.remain_min), 'timer.remainHour/Minute'],
+      ['🧮','Total program', fmtMin(s.total_min), 'timer.totalHour/Minute'],
+      ['🕐','Perkiraan selesai', s.eta ? fmtTime(s.eta) : '—', 'derived: now + remain'],
+      ['▶️','Mulai siklus', fmtTime(s.cycle_start), 'monitor: transition'],
+      ['⌛','Durasi berjalan', fmtMin(s.cycle_elapsed_min), 'monitor: elapsed'],
+      ['🛑','Tanpa progres', `${Math.round(frozen)} / ${thr} mnt`, 'monitor: stuck detector', null, Math.min(100, frozen / thr * 100)],
+      ['📅','Delay end', s.delay_end_min ? fmtMin(s.delay_end_min) : 'Tidak aktif', 'timer.relativeHourToStop'],
+      ['📶','Remote control', s.remote_control == null ? '—' : (s.remote_control ? 'Aktif' : 'Nonaktif'), 'remoteControlEnable'],
+      ['🔢','Jumlah siklus', s.cycle_count ?? '—', 'cycle.cycleCount'],
+      ['🧴','Setelan deterjen', (prof['detergent.detergentSetting'] || '—'), 'detergent.detergentSetting'],
+      ['📍','Lokasi', s.location || '—', 'location.locationName'],
+      ['🎛️','Perintah didukung', ops.length ? ops.length + ' perintah' : '—', ops.join(' · ') || 'operation.washerOperationMode'],
+      ['⚡','Latensi API', s.api ? s.api.latency_ms + ' ms' : '—', s.api ? s.api.base.replace('https://','') : 'api'],
+      ['🔁','Total pembacaan', s.api ? s.api.polls : '—', `monitor: ${s.source || ''}`],
+      ['🕒','Umur data', age < 1 ? '< 1 mnt' : Math.round(age) + ' mnt', 'status.updated'],
+      ['🏷️','Model ThinQ', s.device ? s.device.model : '—', s.device ? s.device.type : 'deviceInfo'],
+      ['🆔','Device ID', s.device_id ? s.device_id.slice(0, 10) + '…' : '—', `reportable: ${s.reportable}`],
+    ];
+    $('sCount').textContent = `${cards.length} data`;
+    $('sensors').innerHTML = cards.map(c => `<div class="s"><div class="ic">${c[0]}</div><div class="k">${esc(c[1])}</div>
+      <div class="val" title="${esc(c[2])}">${esc(c[2])}</div><div class="f" title="${esc(c[3])}">${esc(c[3])}</div>
+      ${c[5] != null ? `<div class="meter"><i style="width:${c[5]}%;background:${c[5] >= 100 ? 'var(--critical)' : c[5] > 60 ? 'var(--warning)' : 'var(--accent)'}"></i></div>` : ''}</div>`).join('');
+  }
+
+  function renderDiag(s) {
+    const list = (s.profile && s.profile.errors && s.profile.errors.length) ? s.profile.errors : Object.keys(ERR);
+    const active = new Set((s.errors || []).map(e => e.code));
+    $('dCount').textContent = active.size ? `${active.size} error` : `${list.length}/${list.length} normal`;
+    $('diag').innerHTML = list.map(code => {
+      const [p, n] = ERR[code] || ['?', code]; const bad = active.has(code);
+      return `<div class="d ${bad ? 'bad' : ''}" title="${esc(code)}"><div class="code">${esc(p)}</div><div><div class="n">${esc(n)}</div><div class="st">${bad ? 'ERROR' : 'Normal'}</div></div></div>`;
+    }).join('');
+  }
+
+  function renderSpec(s) {
+    const notif = (s.profile && s.profile.notifications && s.profile.notifications.push) || [];
+    const rows = [['Model','FV1409D3V'],['Kapasitas cuci','9,0 kg · 2000 W'],['Kapasitas kering','6,0 kg · 1500 W'],['Listrik','220 V ~ 50 Hz'],
+      ['Dimensi','600×565×850 mm'],['Proteksi air','IPX4'],['Motor','Inverter Direct Drive (AI DD)'],['Garansi motor','10 tahun'],
+      ['Region API', s.api ? `${s.api.country} · ${s.api.base.replace('https://api-','').split('.')[0].toUpperCase()}` : '—'],
+      ['Push LG', notif.length ? notif.length + ' jenis' : '—']];
+    $('spec').innerHTML = rows.map(r => `<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('');
   }
 
   function renderChart(hist) {
     const el = $('chart');
     const cutoff = Date.now() - 24 * 3600e3;
     const pts = hist.filter(h => new Date(h.t) >= cutoff).map(h => ({...h, x: +new Date(h.t)}));
+    $('hCount').textContent = `${pts.length} titik`;
     $('table').innerHTML = '<table><tr><th>Waktu</th><th>Tahap</th><th>Sisa</th><th>Status</th></tr>' +
-      pts.slice(-60).reverse().map(p => `<tr><td>${fmtTime(p.t)}</td><td>${esc(p.s)}</td><td>${fmtMin(p.r)}</td><td>${esc(p.h)}</td></tr>`).join('') + '</table>';
-    if (pts.length < 2) { el.innerHTML = '<p class="muted">Data belum cukup untuk grafik.</p>'; return; }
-    const W = Math.max(300, el.clientWidth || 600), H = W < 500 ? 190 : 230, L = 48, R = 12, T = 12, B = 28;
+      pts.slice(-80).reverse().map(p => `<tr><td>${fmtTime(p.t)}</td><td>${esc(p.s)}</td><td>${fmtMin(p.r)}</td><td>${esc(p.h)}</td></tr>`).join('') + '</table>';
+    if (pts.length < 2) { el.innerHTML = '<div class="tx3" style="padding:30px 0;text-align:center">Data grafik akan muncul setelah beberapa kali pembacaan.</div>'; return; }
+    const W = Math.max(300, el.clientWidth || 600), H = W < 500 ? 200 : 240, L = 50, R = 12, T = 14, B = 30;
     const x0 = Math.min(...pts.map(p => p.x)), x1 = Math.max(...pts.map(p => p.x));
     const ymax = Math.max(60, ...pts.map(p => p.r || 0));
     const yStep = Math.ceil(ymax / 4 / 30) * 30, yTop = yStep * 4;
     const X = v => L + (W - L - R) * (v - x0) / ((x1 - x0) || 1);
     const Y = v => T + (H - T - B) * (1 - v / yTop);
-    let grid = '', d = '', pen = false, marks = '';
-    for (let v = 0; v <= yTop; v += yStep) {
-      grid += `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/>` +
-        `<text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${fmtMin(v)}</text>`;
-    }
-    const nx = W < 500 ? 3 : 4;
-    for (let i = 0; i <= nx; i++) {
-      const v = x0 + (x1 - x0) * i / nx;
-      grid += `<text x="${X(v)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--text-secondary)">${fmtTime(v)}</text>`;
-    }
+    let g = '', d = '', area = '', pen = false, marks = '', seg = [];
+    for (let v = 0; v <= yTop; v += yStep)
+      g += `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--tx3)">${fmtMin(v)}</text>`;
+    const nx = W < 500 ? 3 : 5;
+    for (let i = 0; i <= nx; i++) { const v = x0 + (x1 - x0) * i / nx;
+      g += `<text x="${X(v)}" y="${H-9}" text-anchor="${i===0?'start':i===nx?'end':'middle'}" font-size="11" fill="var(--tx3)">${fmtTime(v)}</text>`; }
+    const flush = () => { if (seg.length > 1) area += `<path d="M${seg[0][0]} ${Y(0)} L${seg.map(p => p.join(' ')).join(' L')} L${seg[seg.length-1][0]} ${Y(0)}Z" fill="url(#ag)"/>`; seg = []; };
     for (const p of pts) {
-      if (p.r == null) { pen = false; continue; }
-      d += (pen ? 'L' : 'M') + X(p.x).toFixed(1) + ' ' + Y(p.r).toFixed(1);
-      pen = true;
-      if (p.h === 'STUCK' || p.h === 'ERROR')
-        marks += `<circle cx="${X(p.x)}" cy="${Y(p.r)}" r="4.5" fill="var(--critical)" stroke="var(--surface-1)" stroke-width="2"/>`;
+      if (p.r == null) { pen = false; flush(); continue; }
+      const px = X(p.x).toFixed(1), py = Y(p.r).toFixed(1);
+      d += (pen ? 'L' : 'M') + px + ' ' + py; pen = true; seg.push([px, py]);
+      if (p.h === 'STUCK' || p.h === 'ERROR') marks += `<circle cx="${px}" cy="${py}" r="4.5" fill="var(--critical)" stroke="var(--card)" stroke-width="2"/>`;
     }
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sisa waktu siklus terhadap waktu">${grid}
-      <path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>${marks}
-      <line id="xh" y1="${T}" y2="${H-B}" stroke="var(--text-secondary)" stroke-dasharray="3 3" visibility="hidden"/>
-      <rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent" id="hit"/></svg><div class="tip" id="tip"></div>`;
-    const svg = el.querySelector('svg'), tip = $('tip'), xh = $('xh');
-    const move = ev => {
-      const rect = svg.getBoundingClientRect();
-      const sx = (ev.clientX - rect.left) * W / rect.width;
+    flush();
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sisa waktu siklus 24 jam terakhir">
+      <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+      ${g}${area}<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${marks}
+      <line id="xh" y1="${T}" y2="${H-B}" stroke="var(--tx3)" stroke-dasharray="3 3" visibility="hidden"/>
+      <circle id="xd" r="5" fill="var(--accent)" stroke="var(--card)" stroke-width="2" visibility="hidden"/>
+      <rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent"/></svg><div class="tip" id="tip"></div>`;
+    const svg = el.querySelector('svg'), tip = $('tip'), xh = $('xh'), xd = $('xd');
+    svg.addEventListener('pointermove', ev => {
+      const rect = svg.getBoundingClientRect(), sx = (ev.clientX - rect.left) * W / rect.width;
       const xv = x0 + (sx - L) / (W - L - R) * (x1 - x0);
-      let best = pts[0];
-      for (const p of pts) if (Math.abs(p.x - xv) < Math.abs(best.x - xv)) best = p;
+      let best = pts[0]; for (const p of pts) if (Math.abs(p.x - xv) < Math.abs(best.x - xv)) best = p;
       xh.setAttribute('x1', X(best.x)); xh.setAttribute('x2', X(best.x)); xh.setAttribute('visibility', 'visible');
+      if (best.r != null) { xd.setAttribute('cx', X(best.x)); xd.setAttribute('cy', Y(best.r)); xd.setAttribute('visibility', 'visible'); } else xd.setAttribute('visibility', 'hidden');
       tip.style.display = 'block';
       tip.innerHTML = `<b>${fmtTime(best.t)}</b> · ${esc(best.s)}<br>Sisa ${fmtMin(best.r)} · ${esc(best.h)}`;
-      const px = X(best.x) * rect.width / W;
-      tip.style.left = Math.min(Math.max(px - 60, 0), rect.width - 150) + 'px';
-      tip.style.top = '0px';
-    };
-    svg.addEventListener('pointermove', move);
-    svg.addEventListener('pointerleave', () => { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); });
+      const px = X(best.x) * rect.width / W; tip.style.left = Math.min(Math.max(px - 70, 0), rect.width - 160) + 'px'; tip.style.top = '-6px';
+    });
+    svg.addEventListener('pointerleave', () => { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); xd.setAttribute('visibility', 'hidden'); });
   }
 
   function renderAlerts(list) {
     if (!list.length) return;
-    $('alerts').classList.remove('muted');
-    $('alerts').innerHTML = list.slice(0, 20).map(a =>
-      `<div class="alert"><time>${new Date(a.at).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</time><div><b>${esc(a.title)}</b><br><span class="muted">${esc(a.msg)}</span></div></div>`).join('');
+    $('alerts').className = 'tl';
+    $('alerts').innerHTML = list.slice(0, 15).map(a => {
+      const cls = /ERROR|macet|lama|gagal/i.test(a.title) ? 'crit' : /selesai/i.test(a.title) ? 'ok' : '';
+      return `<div class="ev ${cls}"><time>${fmtDT(a.at)}</time><b>${esc(a.title)}</b><p>${esc(a.msg)}</p></div>`;
+    }).join('');
   }
 
+  let lastHist = [];
   async function load() {
     try { renderStatus(await getFile('status.json')); }
-    catch (e) { $('updated').textContent = 'belum ada data'; $('stage').textContent = 'Menunggu monitor pertama'; $('stageRaw').textContent = e.message; }
-    try { renderChart(await getFile('history.json')); } catch (e) {}
+    catch (e) { $('updated').textContent = 'menunggu data'; $('dot').className = 'dot stale'; $('stage').textContent = 'Menunggu pembacaan pertama'; $('stageSub').textContent = 'Monitor belum berjalan atau secret belum di-set.'; }
+    try { lastHist = await getFile('history.json'); renderChart(lastHist); } catch (e) { renderChart([]); }
     try { renderAlerts(await getFile('alerts.json')); } catch (e) {}
   }
 
   async function dispatch(workflow, inputs) {
-    if (!token) { $('settings').open = true; $('ctlNote').textContent = 'Isi token GitHub di Pengaturan dulu.'; return; }
+    if (!token) { $('settings').open = true; $('settings').scrollIntoView({behavior:'smooth'}); $('ctlNote').innerHTML = '<b>Isi token GitHub di Pengaturan dulu.</b>'; return; }
+    $('ctlNote').textContent = 'Mengirim…';
     const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
-      method: 'POST', headers: {Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json'},
-      body: JSON.stringify({ref: 'main', inputs})
+      method: 'POST', headers: {Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json'}, body: JSON.stringify({ref: 'main', inputs})
     });
-    $('ctlNote').textContent = r.ok
-      ? `Terkirim (${inputs.command || 'baca status'}). Data diperbarui dalam ±1 menit.`
-      : `Gagal (${r.status}). Cek token & izin Actions.`;
-    if (r.ok) [45, 90, 150].forEach(s => setTimeout(load, s * 1000));
+    $('ctlNote').innerHTML = r.ok ? `✅ Terkirim (<b>${inputs.command || 'baca status'}</b>). Status diperbarui dalam ±1 menit.` : `❌ Gagal (${r.status}). Cek token & izin Actions.`;
+    if (r.ok) [40, 75, 120, 180].forEach(s => setTimeout(load, s * 1000));
   }
 
   let armed = null;
   document.querySelectorAll('button[data-cmd]').forEach(b => b.addEventListener('click', () => {
     const cmd = b.dataset.cmd;
-    if ((cmd === 'POWER_OFF' || cmd === 'STOP') && armed !== cmd) {
-      armed = cmd; $('ctlNote').textContent = `Tekan sekali lagi untuk konfirmasi ${cmd}.`;
-      setTimeout(() => { if (armed === cmd) armed = null; }, 5000); return;
+    if ((cmd === 'POWER_OFF' || cmd === 'STOP') && armed !== b) {
+      document.querySelectorAll('.armed').forEach(x => x.classList.remove('armed'));
+      armed = b; b.classList.add('armed'); $('ctlNote').innerHTML = `Tekan <b>${b.textContent.trim()}</b> sekali lagi untuk konfirmasi.`;
+      setTimeout(() => { if (armed === b) { armed = null; b.classList.remove('armed'); } }, 5000); return;
     }
-    armed = null; dispatch('control.yml', {command: cmd});
+    armed = null; b.classList.remove('armed'); dispatch('control.yml', {command: cmd});
   }));
   $('refresh').addEventListener('click', () => dispatch('monitor.yml', {}));
-  $('tok').value = token ? '••••••••' : '';
+  $('tok').value = token ? '••••••••••••' : '';
   $('saveTok').addEventListener('click', () => {
     const v = $('tok').value.trim();
     if (v && !v.startsWith('•')) { token = v; try { localStorage.setItem('lgwm_gh_token', v); } catch (e) {} }
-    $('tok').value = token ? '••••••••' : ''; load();
+    $('tok').value = token ? '••••••••••••' : ''; load();
   });
   $('clearTok').addEventListener('click', () => { token = ''; try { localStorage.removeItem('lgwm_gh_token'); } catch (e) {} $('tok').value = ''; });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => renderChart(lastHist), 200); });
 
-  load();
-  setInterval(load, 60000);
+  load(); setInterval(load, 60000);
 })();
 </script>
 </body>

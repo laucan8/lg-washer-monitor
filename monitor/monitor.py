@@ -305,7 +305,25 @@ def poll_once(api: ThinQ) -> dict:
     try:
         dev = mem.get("device") or api.washer()
         mem["device"] = dev
+        # capability profile (supported error sensors, detergent, push types) — refresh daily
+        if not mem.get("profile") or (t - (parse(mem.get("profile_at")) or t - timedelta(days=2))) > timedelta(days=1):
+            try:
+                pr = api.profile(dev["deviceId"]) or {}
+                flat = {}
+                for prop in pr.get("property", []):
+                    for grp, fields in prop.items():
+                        for name, spec in fields.items():
+                            flat[f"{grp}.{name}"] = spec if not isinstance(spec, dict) else {
+                                "type": spec.get("type"), "mode": spec.get("mode"), "value": spec.get("value")}
+                mem["profile"] = {"errors": pr.get("error", []), "notifications": pr.get("notification", {}),
+                                  "properties": flat}
+                mem["profile_at"] = iso(t)
+            except Exception as e:
+                print("profile gagal:", e, file=sys.stderr)
+        t0 = time.monotonic()
         st = api.state(dev["deviceId"])
+        latency = round((time.monotonic() - t0) * 1000)
+        mem["polls"] = mem.get("polls", 0) + 1
         health, alerts = evaluate(st, mem, t)
         mem["fail_count"] = 0
         run = st.get("runState", {}).get("currentState", "UNKNOWN")
@@ -324,7 +342,15 @@ def poll_once(api: ThinQ) -> dict:
             "errors": [{"code": e, "panel": ERROR_ID.get(e, ("?", ""))[0], "info": ERROR_ID.get(e, ("", e))[1]}
                        for e in extract_errors(st)],
             "cycle_start": mem.get("cycle_start"),
+            "cycle_elapsed_min": round((t - parse(mem["cycle_start"])).total_seconds() / 60) if mem.get("cycle_start") else None,
+            "eta": iso(t + timedelta(minutes=tm.get("remainHour", 0) * 60 + tm.get("remainMinute", 0))) if run in ACTIVE else None,
             "no_progress_min": mem.get("frozen_min"),
+            "stuck_threshold_min": int(env("STUCK_MINUTES", "20")),
+            "location": st.get("location", {}).get("locationName"),
+            "device_id": dev["deviceId"],
+            "reportable": dev["deviceInfo"].get("reportable"),
+            "profile": mem.get("profile"),
+            "api": {"base": api.base, "country": api.country, "latency_ms": latency, "polls": mem["polls"]},
             "raw": st,
         })
         for a in alerts:
