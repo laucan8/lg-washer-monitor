@@ -418,7 +418,9 @@ def track_cycle(st: dict, mem: dict, t: datetime) -> list[dict]:
 
 def energy_actuals(api: "ThinQ", dev_id: str, mem: dict, t: datetime) -> None:
     """LG's own metered energy (historical, updated daily) — needs the 'Energy Consumption' token scope."""
-    wait = timedelta(hours=6) if mem.get("energy_ok") else timedelta(minutes=20)
+    # ok → refresh every 6 h; model not supported by LG energy API (1212) → daily; other failures → 20 min
+    wait = (timedelta(hours=6) if mem.get("energy_ok") else
+            timedelta(hours=24) if mem.get("energy_unsupported") else timedelta(minutes=20))
     if mem.get("energy_at") and t - parse(mem["energy_at"]) < wait:
         return
     mem["energy_at"] = iso(t)
@@ -449,6 +451,9 @@ def energy_actuals(api: "ThinQ", dev_id: str, mem: dict, t: datetime) -> None:
     except Exception as e:
         out.update(ok=False, error=str(e))
         mem["energy_ok"] = False
+        mem["energy_unsupported"] = "1212" in str(e)
+        if mem["energy_unsupported"]:
+            out["note"] = "Model ini belum didukung API energi LG; dashboard memakai estimasi."
     save("energy.json", out)
 
 
