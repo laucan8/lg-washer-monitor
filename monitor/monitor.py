@@ -451,7 +451,7 @@ def energy_actuals(api: "ThinQ", dev_id: str, mem: dict, t: datetime) -> None:
     except Exception as e:
         out.update(ok=False, error=str(e))
         mem["energy_ok"] = False
-        mem["energy_unsupported"] = "1212" in str(e)
+        mem["energy_unsupported"] = any(c in str(e) for c in ("1212", "1221"))
         if mem["energy_unsupported"]:
             out["note"] = "Model ini belum didukung API energi LG; dashboard memakai estimasi."
     save("energy.json", out)
