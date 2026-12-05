@@ -265,6 +265,10 @@ def evaluate(st: dict, mem: dict, t: datetime) -> tuple[str, list[dict]]:
         once("error:" + ",".join(errors), 30, {"title": "⚠️ Mesin cuci ERROR", "msg": "\n".join(lines),
                                               "priority": "urgent", "tags": "warning"})
     # --- stuck: no progress while active (the "fill water loop" symptom)
+    elif run == "COOL_DOWN" and remain == 0:
+        once("cooldone", None, {"title": "✅ Pengeringan selesai",
+                                "msg": "Program selesai, mesin sedang pendinginan anti-kusut. Cucian sudah bisa diangkat.",
+                                "priority": "default", "tags": "white_check_mark"})
     elif run in ACTIVE and frozen >= stuck_min:
         health = "STUCK"
         hint = ("Pola ini cocok dengan loop isi air: cek selang buang (siphoning) dan busa deterjen."
