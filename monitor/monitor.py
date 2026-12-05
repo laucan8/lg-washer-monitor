@@ -418,7 +418,8 @@ def track_cycle(st: dict, mem: dict, t: datetime) -> list[dict]:
 
 def energy_actuals(api: "ThinQ", dev_id: str, mem: dict, t: datetime) -> None:
     """LG's own metered energy (historical, updated daily) — needs the 'Energy Consumption' token scope."""
-    if mem.get("energy_at") and t - parse(mem["energy_at"]) < timedelta(hours=6):
+    wait = timedelta(hours=6) if mem.get("energy_ok") else timedelta(minutes=20)
+    if mem.get("energy_at") and t - parse(mem["energy_at"]) < wait:
         return
     mem["energy_at"] = iso(t)
     out = {"checked": iso(t)}
@@ -444,8 +445,10 @@ def energy_actuals(api: "ThinQ", dev_id: str, mem: dict, t: datetime) -> None:
                 except Exception as e:
                     out.setdefault("errors", []).append(f"{p}/{period}: {e}")
         out["ok"] = bool(out["daily"] or out["monthly"])
+        mem["energy_ok"] = out["ok"]
     except Exception as e:
         out.update(ok=False, error=str(e))
+        mem["energy_ok"] = False
     save("energy.json", out)
 
 
