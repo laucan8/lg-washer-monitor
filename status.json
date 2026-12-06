@@ -1,0 +1,7 @@
+{
+ "updated": "2026-12-06T19:30:57+07:00",
+ "source": "github-actions",
+ "health": "OFFLINE",
+ "error_msg": "HTTP 416: 1222 Not connected device",
+ "last_control": null
+}

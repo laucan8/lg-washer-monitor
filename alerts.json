@@ -1,0 +1,22 @@
+[
+ {
+  "title": "⏱️ Siklus terlalu lama",
+  "msg": "Sudah 1270 menit, program 210 menit. Cek apakah mesin tertahan di isi air/bilas.",
+  "priority": "high",
+  "tags": "hourglass",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-06T10:28:10+07:00"
+ },
+ {
+  "title": "✅ Pengeringan selesai",
+  "msg": "Program selesai, mesin sedang pendinginan anti-kusut. Cucian sudah bisa diangkat.",
+  "priority": "default",
+  "tags": "white_check_mark",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-05T13:57:50+07:00"
+ }
+]

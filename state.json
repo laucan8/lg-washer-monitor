@@ -1,0 +1,225 @@
+{
+ "device": {
+  "deviceId": "5e1957f9c993cdc74eab72b9843e7f759a2921b5e3094bf7d956d1a750c9708d",
+  "deviceInfo": {
+   "deviceType": "DEVICE_WASHER",
+   "modelName": "F_V8_F___W.A__QEUK",
+   "alias": "Washer",
+   "reportable": true
+  }
+ },
+ "profile": {
+  "errors": [
+   "DOOR_OPEN_ERROR",
+   "WATER_LEVEL_SENSOR_ERROR",
+   "UNABLE_TO_LOCK_ERROR",
+   "OVERFILL_ERROR",
+   "WATER_SUPPLY_ERROR",
+   "TEMPERATURE_SENSOR_ERROR",
+   "OUT_OF_BALANCE_ERROR",
+   "POWER_FAIL_ERROR",
+   "LOCKED_MOTOR_ERROR",
+   "WATER_DRAIN_ERROR"
+  ],
+  "notifications": {
+   "push": [
+    "WASHING_IS_COMPLETE",
+    "ERROR_DURING_WASHING"
+   ]
+  },
+  "properties": {
+   "runState.currentState": {
+    "type": "enum",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": [
+      "SPINNING",
+      "END",
+      "RINSE_HOLD",
+      "RINSING",
+      "REFRESHING",
+      "RUNNING",
+      "COOL_DOWN",
+      "DRYING",
+      "INITIAL",
+      "ERROR",
+      "RESERVED",
+      "POWER_OFF",
+      "PAUSE",
+      "SLEEP",
+      "DETECTING"
+     ]
+    }
+   },
+   "operation.washerOperationMode": {
+    "type": "enum",
+    "mode": [
+     "w"
+    ],
+    "value": {
+     "w": [
+      "START",
+      "STOP",
+      "POWER_OFF",
+      "WAKE_UP"
+     ]
+    }
+   },
+   "detergent.detergentSetting": "NORMAL",
+   "remoteControlEnable.remoteControlEnabled": {
+    "type": "boolean",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": [
+      false,
+      true
+     ]
+    }
+   },
+   "timer.remainHour": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 30,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.remainMinute": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.totalHour": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 30,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.totalMinute": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.relativeHourToStop": {
+    "type": "range",
+    "mode": [
+     "r",
+     "w"
+    ],
+    "value": {
+     "r": {
+      "max": 19,
+      "min": 3,
+      "step": 1,
+      "except": []
+     },
+     "w": {
+      "max": 19,
+      "min": 3,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.relativeMinuteToStop": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "location.locationName": "MAIN",
+   "cycle.cycleCount": {
+    "type": "number",
+    "mode": [
+     "r"
+    ],
+    "value": null
+   }
+  }
+ },
+ "profile_at": "2026-12-06T19:30:57+07:00",
+ "polls": 8,
+ "cycle_start": "2026-12-05T13:17:24+07:00",
+ "cycle_total": 55,
+ "alerted": {
+  "cooldone": "2026-12-05T13:57:50+07:00",
+  "overrun": "2026-12-06T10:28:10+07:00"
+ },
+ "progress_key": "DRYING|82",
+ "progress_since": "2026-12-06T10:28:10+07:00",
+ "run": "DRYING",
+ "frozen_min": 0.0,
+ "fail_count": 1,
+ "cycle": {
+  "id": "20261205-1328",
+  "start": "2026-12-05T13:28:46+07:00",
+  "program_min": 210,
+  "stage_min": {
+   "DRYING": 18.23,
+   "COOL_DOWN": 33.51
+  },
+  "energy_wh": 463.6,
+  "water_l": 6.3,
+  "max_detect_min": 0.0,
+  "max_frozen_min": 18.5,
+  "anomalies": [],
+  "health_seen": [],
+  "first_state": "DRYING",
+  "last_state": "DRYING",
+  "last_remain": 82,
+  "partial": true
+ },
+ "loop_sensor": {
+  "detect_min": 0.0,
+  "status": "NORMAL",
+  "timer_started": true
+ },
+ "last_poll": "2026-12-06T10:28:10+07:00",
+ "energy_at": "2026-12-06T10:28:10+07:00",
+ "energy_ok": false,
+ "energy_unsupported": true
+}
