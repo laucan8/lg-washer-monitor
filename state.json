@@ -1,0 +1,228 @@
+{
+ "device": {
+  "deviceId": "5e1957f9c993cdc74eab72b9843e7f759a2921b5e3094bf7d956d1a750c9708d",
+  "deviceInfo": {
+   "deviceType": "DEVICE_WASHER",
+   "modelName": "F_V8_F___W.A__QEUK",
+   "alias": "Washer",
+   "reportable": true
+  }
+ },
+ "profile": {
+  "errors": [
+   "OVERFILL_ERROR",
+   "POWER_FAIL_ERROR",
+   "WATER_LEVEL_SENSOR_ERROR",
+   "UNABLE_TO_LOCK_ERROR",
+   "LOCKED_MOTOR_ERROR",
+   "WATER_SUPPLY_ERROR",
+   "DOOR_OPEN_ERROR",
+   "OUT_OF_BALANCE_ERROR",
+   "TEMPERATURE_SENSOR_ERROR",
+   "WATER_DRAIN_ERROR"
+  ],
+  "notifications": {
+   "push": [
+    "ERROR_DURING_WASHING",
+    "WASHING_IS_COMPLETE"
+   ]
+  },
+  "properties": {
+   "runState.currentState": {
+    "type": "enum",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": [
+      "RESERVED",
+      "POWER_OFF",
+      "RINSING",
+      "REFRESHING",
+      "END",
+      "ERROR",
+      "SLEEP",
+      "PAUSE",
+      "DETECTING",
+      "INITIAL",
+      "RINSE_HOLD",
+      "COOL_DOWN",
+      "RUNNING",
+      "DRYING",
+      "SPINNING"
+     ]
+    }
+   },
+   "operation.washerOperationMode": {
+    "type": "enum",
+    "mode": [
+     "w"
+    ],
+    "value": {
+     "w": [
+      "START",
+      "STOP",
+      "POWER_OFF",
+      "WAKE_UP"
+     ]
+    }
+   },
+   "detergent.detergentSetting": "NORMAL",
+   "remoteControlEnable.remoteControlEnabled": {
+    "type": "boolean",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": [
+      false,
+      true
+     ]
+    }
+   },
+   "timer.remainHour": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 30,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.remainMinute": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.totalHour": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 30,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.totalMinute": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.relativeHourToStop": {
+    "type": "range",
+    "mode": [
+     "r",
+     "w"
+    ],
+    "value": {
+     "r": {
+      "max": 19,
+      "min": 3,
+      "step": 1,
+      "except": []
+     },
+     "w": {
+      "max": 19,
+      "min": 3,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.relativeMinuteToStop": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "location.locationName": "MAIN",
+   "cycle.cycleCount": {
+    "type": "number",
+    "mode": [
+     "r"
+    ],
+    "value": null
+   }
+  }
+ },
+ "profile_at": "2026-12-12T03:41:50+07:00",
+ "polls": 16,
+ "cycle_total": 210,
+ "alerted": {},
+ "progress_key": "SPINNING|134",
+ "progress_since": "2026-12-11T10:56:46+07:00",
+ "run": "SPINNING",
+ "frozen_min": 0.0,
+ "fail_count": 2,
+ "cycle": {
+  "id": "20261211-1056",
+  "start": "2026-12-11T10:56:46+07:00",
+  "program_min": 210,
+  "stage_min": {},
+  "energy_wh": 0.0,
+  "water_l": 0.0,
+  "max_detect_min": 0.0,
+  "max_frozen_min": 735.3,
+  "anomalies": [],
+  "health_seen": [],
+  "first_state": "SPINNING",
+  "partial": true,
+  "last_state": "SPINNING",
+  "last_remain": 134
+ },
+ "loop_sensor": {
+  "detect_min": 0.0,
+  "status": "NORMAL",
+  "timer_started": true
+ },
+ "last_poll": "2026-12-11T10:56:46+07:00",
+ "energy_at": "2026-12-10T17:47:31+07:00",
+ "energy_ok": false,
+ "energy_unsupported": true,
+ "last_cycle": {
+  "id": "20261209-1412",
+  "outcome": "dihentikan",
+  "end": "2026-12-10T05:32:13+07:00",
+  "duration_min": 920.2,
+  "energy_wh": 312.5,
+  "cost_rp": 531
+ },
+ "standby_wh": 0.48,
+ "cycle_start": "2026-12-11T10:56:46+07:00"
+}

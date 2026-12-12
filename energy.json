@@ -1,0 +1,6 @@
+{
+ "checked": "2026-12-10T17:47:31+07:00",
+ "ok": false,
+ "error": "HTTP 406: 1221 Not supported product",
+ "note": "Model ini belum didukung API energi LG; dashboard memakai estimasi."
+}
