@@ -1,0 +1,142 @@
+[
+ {
+  "title": "⏹️ Siklus dihentikan sebelum selesai",
+  "msg": "Berhenti di tahap 'Pendinginan' setelah 359 mnt (±0.04 kWh ≈ Rp64).",
+  "priority": "high",
+  "tags": "stop_button",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-19T20:52:20+07:00"
+ },
+ {
+  "title": "✅ Pengeringan selesai",
+  "msg": "Program selesai, mesin sedang pendinginan anti-kusut. Cucian sudah bisa diangkat.",
+  "priority": "default",
+  "tags": "white_check_mark",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-19T14:52:51+07:00"
+ },
+ {
+  "title": "⏹️ Siklus dihentikan sebelum selesai",
+  "msg": "Berhenti di tahap 'Pendinginan' setelah 695 mnt (±0.04 kWh ≈ Rp64).",
+  "priority": "high",
+  "tags": "stop_button",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-19T02:39:27+07:00"
+ },
+ {
+  "title": "✅ Pengeringan selesai",
+  "msg": "Program selesai, mesin sedang pendinginan anti-kusut. Cucian sudah bisa diangkat.",
+  "priority": "default",
+  "tags": "white_check_mark",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-18T15:03:31+07:00"
+ },
+ {
+  "title": "⏹️ Siklus dihentikan sebelum selesai",
+  "msg": "Berhenti di tahap 'Mengeringkan' setelah 428 mnt (±0.31 kWh ≈ Rp531).",
+  "priority": "high",
+  "tags": "stop_button",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-17T21:33:51+07:00"
+ },
+ {
+  "title": "⏹️ Siklus dihentikan sebelum selesai",
+  "msg": "Berhenti di tahap 'Mencuci' setelah 6885 mnt (±0.24 kWh ≈ Rp404).",
+  "priority": "high",
+  "tags": "stop_button",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-16T05:42:40+07:00"
+ },
+ {
+  "title": "⏱️ Siklus terlalu lama",
+  "msg": "Sudah 5696 menit, program 404 menit. Cek apakah mesin tertahan di isi air/bilas.",
+  "priority": "high",
+  "tags": "hourglass",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-15T09:53:17+07:00"
+ },
+ {
+  "title": "✅ Pengeringan selesai",
+  "msg": "Program selesai, mesin sedang pendinginan anti-kusut. Cucian sudah bisa diangkat.",
+  "priority": "default",
+  "tags": "white_check_mark",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-14T13:45:18+07:00"
+ },
+ {
+  "title": "⏹️ Siklus dihentikan sebelum selesai",
+  "msg": "Berhenti di tahap 'Mengeringkan' setelah 920 mnt (±0.31 kWh ≈ Rp531).",
+  "priority": "high",
+  "tags": "stop_button",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-10T05:32:13+07:00"
+ },
+ {
+  "title": "⏹️ Siklus dihentikan sebelum selesai",
+  "msg": "Berhenti di tahap 'Mencuci' setelah 4637 mnt (±1.00 kWh ≈ Rp1.702).",
+  "priority": "high",
+  "tags": "stop_button",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-08T18:45:53+07:00"
+ },
+ {
+  "title": "⏱️ Siklus terlalu lama",
+  "msg": "Sudah 3998 menit, program 192 menit. Cek apakah mesin tertahan di isi air/bilas.",
+  "priority": "high",
+  "tags": "hourglass",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-08T07:55:31+07:00"
+ },
+ {
+  "title": "⏱️ Siklus terlalu lama",
+  "msg": "Sudah 3211 menit, program 404 menit. Cek apakah mesin tertahan di isi air/bilas.",
+  "priority": "high",
+  "tags": "hourglass",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-07T18:49:02+07:00"
+ },
+ {
+  "title": "⏱️ Siklus terlalu lama",
+  "msg": "Sudah 1270 menit, program 210 menit. Cek apakah mesin tertahan di isi air/bilas.",
+  "priority": "high",
+  "tags": "hourglass",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-06T10:28:10+07:00"
+ },
+ {
+  "title": "✅ Pengeringan selesai",
+  "msg": "Program selesai, mesin sedang pendinginan anti-kusut. Cucian sudah bisa diangkat.",
+  "priority": "default",
+  "tags": "white_check_mark",
+  "sent": [
+   "ntfy"
+  ],
+  "at": "2026-12-05T13:57:50+07:00"
+ }
+]

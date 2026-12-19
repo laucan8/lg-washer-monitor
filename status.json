@@ -1,0 +1,282 @@
+{
+ "updated": "2026-12-19T20:52:20+07:00",
+ "source": "github-actions",
+ "device": {
+  "alias": "Washer",
+  "model": "F_V8_F___W.A__QEUK",
+  "type": "DEVICE_WASHER"
+ },
+ "health": "OK",
+ "run_state": "POWER_OFF",
+ "run_state_id": "Mati",
+ "remain_min": 0,
+ "total_min": 198,
+ "delay_end_min": 0,
+ "remote_control": false,
+ "cycle_count": 37,
+ "errors": [],
+ "cycle_start": null,
+ "cycle_elapsed_min": null,
+ "eta": null,
+ "no_progress_min": 0.0,
+ "stuck_threshold_min": 20,
+ "location": "MAIN",
+ "device_id": "5e1957f9c993cdc74eab72b9843e7f759a2921b5e3094bf7d956d1a750c9708d",
+ "reportable": true,
+ "profile": {
+  "errors": [
+   "DOOR_OPEN_ERROR",
+   "WATER_SUPPLY_ERROR",
+   "WATER_LEVEL_SENSOR_ERROR",
+   "POWER_FAIL_ERROR",
+   "LOCKED_MOTOR_ERROR",
+   "WATER_DRAIN_ERROR",
+   "OUT_OF_BALANCE_ERROR",
+   "TEMPERATURE_SENSOR_ERROR",
+   "OVERFILL_ERROR",
+   "UNABLE_TO_LOCK_ERROR"
+  ],
+  "notifications": {
+   "push": [
+    "WASHING_IS_COMPLETE",
+    "ERROR_DURING_WASHING"
+   ]
+  },
+  "properties": {
+   "runState.currentState": {
+    "type": "enum",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": [
+      "RINSE_HOLD",
+      "POWER_OFF",
+      "SPINNING",
+      "COOL_DOWN",
+      "REFRESHING",
+      "ERROR",
+      "RESERVED",
+      "RUNNING",
+      "SLEEP",
+      "DRYING",
+      "END",
+      "RINSING",
+      "DETECTING",
+      "PAUSE",
+      "INITIAL"
+     ]
+    }
+   },
+   "operation.washerOperationMode": {
+    "type": "enum",
+    "mode": [
+     "w"
+    ],
+    "value": {
+     "w": [
+      "START",
+      "STOP",
+      "POWER_OFF",
+      "WAKE_UP"
+     ]
+    }
+   },
+   "detergent.detergentSetting": "NORMAL",
+   "remoteControlEnable.remoteControlEnabled": {
+    "type": "boolean",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": [
+      false,
+      true
+     ]
+    }
+   },
+   "timer.remainHour": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 30,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.remainMinute": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.totalHour": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 30,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.totalMinute": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.relativeHourToStop": {
+    "type": "range",
+    "mode": [
+     "r",
+     "w"
+    ],
+    "value": {
+     "r": {
+      "max": 19,
+      "min": 3,
+      "step": 1,
+      "except": []
+     },
+     "w": {
+      "max": 19,
+      "min": 3,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.relativeMinuteToStop": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "location.locationName": "MAIN",
+   "cycle.cycleCount": {
+    "type": "number",
+    "mode": [
+     "r"
+    ],
+    "value": null
+   }
+  }
+ },
+ "api": {
+  "base": "https://api-kic.lgthinq.com",
+  "country": "ID",
+  "latency_ms": 1466,
+  "polls": 28
+ },
+ "power_w_est": 0.5,
+ "power_model": {
+  "DETECTING": 60,
+  "RUNNING": 450,
+  "RINSING": 120,
+  "SPINNING": 350,
+  "DRYING": 1250,
+  "COOL_DOWN": 150,
+  "REFRESHING": 900,
+  "PAUSE": 5,
+  "RINSE_HOLD": 5,
+  "ERROR": 5,
+  "END": 2,
+  "INITIAL": 2,
+  "RESERVED": 2,
+  "SLEEP": 1,
+  "POWER_OFF": 0.5
+ },
+ "water_model": {
+  "DETECTING": 1.5,
+  "RUNNING": 0.6,
+  "RINSING": 1.6,
+  "SPINNING": 0.0,
+  "DRYING": 0.35
+ },
+ "tariff_rp_kwh": 1700.0,
+ "cycle": null,
+ "last_cycle": {
+  "id": "20261219-1452",
+  "outcome": "dihentikan",
+  "end": "2026-12-19T20:52:20+07:00",
+  "duration_min": 359.5,
+  "energy_wh": 37.5,
+  "cost_rp": 64
+ },
+ "loop_sensor": {
+  "detect_min": 0.0,
+  "status": "NORMAL",
+  "timer_started": true
+ },
+ "standby_wh": 1.21,
+ "progress_rate": null,
+ "raw": {
+  "runState": {
+   "currentState": "POWER_OFF"
+  },
+  "remoteControlEnable": {
+   "remoteControlEnabled": false
+  },
+  "timer": {
+   "remainHour": 0,
+   "remainMinute": 0,
+   "relativeHourToStop": 0,
+   "relativeMinuteToStop": 0,
+   "totalHour": 3,
+   "totalMinute": 18
+  },
+  "cycle": {
+   "cycleCount": 37
+  },
+  "location": {
+   "locationName": "MAIN"
+  }
+ },
+ "alerts": [
+  {
+   "title": "⏹️ Siklus dihentikan sebelum selesai",
+   "msg": "Berhenti di tahap 'Pendinginan' setelah 359 mnt (±0.04 kWh ≈ Rp64).",
+   "priority": "high",
+   "tags": "stop_button",
+   "sent": [
+    "ntfy"
+   ],
+   "at": "2026-12-19T20:52:20+07:00"
+  }
+ ],
+ "last_control": null
+}

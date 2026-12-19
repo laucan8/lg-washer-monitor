@@ -1,0 +1,162 @@
+[
+ {
+  "id": "20261219-1452",
+  "start": "2026-12-19T14:52:51+07:00",
+  "program_min": 198,
+  "stage_min": {
+   "COOL_DOWN": 15
+  },
+  "energy_wh": 37.5,
+  "water_l": 0.0,
+  "max_detect_min": 0.0,
+  "max_frozen_min": 207.7,
+  "anomalies": [
+   "Dihentikan saat 'Pendinginan' setelah 359 mnt"
+  ],
+  "health_seen": [],
+  "first_state": "COOL_DOWN",
+  "partial": true,
+  "last_state": "POWER_OFF",
+  "last_remain": 0,
+  "end": "2026-12-19T20:52:20+07:00",
+  "duration_min": 359.5,
+  "outcome": "dihentikan",
+  "end_state": "POWER_OFF",
+  "stage_before_end": "COOL_DOWN",
+  "cost_rp": 64
+ },
+ {
+  "id": "20261218-1503",
+  "start": "2026-12-18T15:03:31+07:00",
+  "program_min": 274,
+  "stage_min": {
+   "COOL_DOWN": 15
+  },
+  "energy_wh": 37.5,
+  "water_l": 0.0,
+  "max_detect_min": 0.0,
+  "max_frozen_min": 284.7,
+  "anomalies": [
+   "Dihentikan saat 'Pendinginan' setelah 695 mnt"
+  ],
+  "health_seen": [],
+  "first_state": "COOL_DOWN",
+  "partial": true,
+  "last_state": "POWER_OFF",
+  "last_remain": 0,
+  "end": "2026-12-19T02:39:27+07:00",
+  "duration_min": 695.9,
+  "outcome": "dihentikan",
+  "end_state": "POWER_OFF",
+  "stage_before_end": "COOL_DOWN",
+  "cost_rp": 64
+ },
+ {
+  "id": "20261217-1425",
+  "start": "2026-12-17T14:25:31+07:00",
+  "program_min": 274,
+  "stage_min": {
+   "DRYING": 15
+  },
+  "energy_wh": 312.5,
+  "water_l": 5.2,
+  "max_detect_min": 0.0,
+  "max_frozen_min": 676.2,
+  "anomalies": [
+   "Dihentikan saat 'Mengeringkan' setelah 428 mnt"
+  ],
+  "health_seen": [],
+  "first_state": "DRYING",
+  "partial": true,
+  "last_state": "POWER_OFF",
+  "last_remain": 0,
+  "end": "2026-12-17T21:33:51+07:00",
+  "duration_min": 428.3,
+  "outcome": "dihentikan",
+  "end_state": "POWER_OFF",
+  "stage_before_end": "DRYING",
+  "cost_rp": 531
+ },
+ {
+  "id": "20261211-1056",
+  "start": "2026-12-11T10:56:46+07:00",
+  "program_min": 404,
+  "stage_min": {
+   "SPINNING": 15,
+   "COOL_DOWN": 15,
+   "RUNNING": 15
+  },
+  "energy_wh": 237.5,
+  "water_l": 9.0,
+  "max_detect_min": 0.0,
+  "max_frozen_min": 735.3,
+  "anomalies": [
+   "Dihentikan saat 'Mencuci' setelah 6885 mnt"
+  ],
+  "health_seen": [],
+  "first_state": "SPINNING",
+  "partial": true,
+  "last_state": "POWER_OFF",
+  "last_remain": 0,
+  "end": "2026-12-16T05:42:40+07:00",
+  "duration_min": 6885.9,
+  "outcome": "dihentikan",
+  "end_state": "POWER_OFF",
+  "stage_before_end": "RUNNING",
+  "cost_rp": 404
+ },
+ {
+  "id": "20261209-1412",
+  "start": "2026-12-09T14:12:02+07:00",
+  "program_min": 210,
+  "stage_min": {
+   "DRYING": 15
+  },
+  "energy_wh": 312.5,
+  "water_l": 5.2,
+  "max_detect_min": 0.0,
+  "max_frozen_min": 653.8,
+  "anomalies": [
+   "Dihentikan saat 'Mengeringkan' setelah 920 mnt"
+  ],
+  "health_seen": [],
+  "first_state": "DRYING",
+  "partial": true,
+  "last_state": "POWER_OFF",
+  "last_remain": 0,
+  "end": "2026-12-10T05:32:13+07:00",
+  "duration_min": 920.2,
+  "outcome": "dihentikan",
+  "end_state": "POWER_OFF",
+  "stage_before_end": "DRYING",
+  "cost_rp": 531
+ },
+ {
+  "id": "20261205-1328",
+  "start": "2026-12-05T13:28:46+07:00",
+  "program_min": 404,
+  "stage_min": {
+   "DRYING": 33.23,
+   "COOL_DOWN": 33.51,
+   "RUNNING": 30
+  },
+  "energy_wh": 1001.1,
+  "water_l": 29.6,
+  "max_detect_min": 0.0,
+  "max_frozen_min": 18.5,
+  "anomalies": [
+   "Dihentikan saat 'Mencuci' setelah 4637 mnt"
+  ],
+  "health_seen": [],
+  "first_state": "DRYING",
+  "last_state": "POWER_OFF",
+  "last_remain": 0,
+  "partial": true,
+  "end": "2026-12-08T18:45:53+07:00",
+  "duration_min": 4637.1,
+  "outcome": "dihentikan",
+  "end_state": "POWER_OFF",
+  "stage_before_end": "RUNNING",
+  "cost_rp": 1702
+ }
+]
