@@ -1,0 +1,234 @@
+{
+ "device": {
+  "deviceId": "5e1957f9c993cdc74eab72b9843e7f759a2921b5e3094bf7d956d1a750c9708d",
+  "deviceInfo": {
+   "deviceType": "DEVICE_WASHER",
+   "modelName": "F_V8_F___W.A__QEUK",
+   "alias": "Washer",
+   "reportable": true
+  }
+ },
+ "profile": {
+  "errors": [
+   "OUT_OF_BALANCE_ERROR",
+   "LOCKED_MOTOR_ERROR",
+   "POWER_FAIL_ERROR",
+   "TEMPERATURE_SENSOR_ERROR",
+   "UNABLE_TO_LOCK_ERROR",
+   "WATER_DRAIN_ERROR",
+   "WATER_SUPPLY_ERROR",
+   "DOOR_OPEN_ERROR",
+   "WATER_LEVEL_SENSOR_ERROR",
+   "OVERFILL_ERROR"
+  ],
+  "notifications": {
+   "push": [
+    "ERROR_DURING_WASHING",
+    "WASHING_IS_COMPLETE"
+   ]
+  },
+  "properties": {
+   "runState.currentState": {
+    "type": "enum",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": [
+      "RINSING",
+      "INITIAL",
+      "COOL_DOWN",
+      "POWER_OFF",
+      "END",
+      "PAUSE",
+      "SLEEP",
+      "REFRESHING",
+      "DETECTING",
+      "SPINNING",
+      "DRYING",
+      "ERROR",
+      "RESERVED",
+      "RUNNING",
+      "RINSE_HOLD"
+     ]
+    }
+   },
+   "operation.washerOperationMode": {
+    "type": "enum",
+    "mode": [
+     "w"
+    ],
+    "value": {
+     "w": [
+      "START",
+      "STOP",
+      "POWER_OFF",
+      "WAKE_UP"
+     ]
+    }
+   },
+   "detergent.detergentSetting": "NORMAL",
+   "remoteControlEnable.remoteControlEnabled": {
+    "type": "boolean",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": [
+      false,
+      true
+     ]
+    }
+   },
+   "timer.remainHour": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 30,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.remainMinute": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.totalHour": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 30,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.totalMinute": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.relativeHourToStop": {
+    "type": "range",
+    "mode": [
+     "r",
+     "w"
+    ],
+    "value": {
+     "r": {
+      "max": 19,
+      "min": 3,
+      "step": 1,
+      "except": []
+     },
+     "w": {
+      "max": 19,
+      "min": 3,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.relativeMinuteToStop": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "location.locationName": "MAIN",
+   "cycle.cycleCount": {
+    "type": "number",
+    "mode": [
+     "r"
+    ],
+    "value": null
+   }
+  }
+ },
+ "profile_at": "2026-12-26T06:31:26+07:00",
+ "polls": 51,
+ "cycle_total": 404,
+ "alerted": {
+  "cooldone": "2026-12-25T20:31:10+07:00",
+  "overrun": "2026-12-26T10:20:04+07:00"
+ },
+ "progress_key": "RUNNING|187",
+ "progress_since": "2026-12-26T10:20:04+07:00",
+ "run": "RUNNING",
+ "frozen_min": 0.0,
+ "fail_count": 3,
+ "cycle": {
+  "id": "20261225-1257",
+  "start": "2026-12-25T12:57:26+07:00",
+  "program_min": 404,
+  "stage_min": {
+   "RUNNING": 15,
+   "COOL_DOWN": 15
+  },
+  "energy_wh": 150.0,
+  "water_l": 9.0,
+  "max_detect_min": 0.0,
+  "max_frozen_min": 591.9,
+  "anomalies": [],
+  "health_seen": [],
+  "first_state": "RUNNING",
+  "partial": false,
+  "last_state": "RUNNING",
+  "last_remain": 187
+ },
+ "loop_sensor": {
+  "detect_min": 0.0,
+  "status": "NORMAL",
+  "timer_started": true
+ },
+ "last_poll": "2026-12-26T10:20:04+07:00",
+ "energy_at": "2026-12-26T10:20:04+07:00",
+ "energy_ok": false,
+ "energy_unsupported": true,
+ "last_cycle": {
+  "id": "20261224-1324",
+  "outcome": "dihentikan",
+  "end": "2026-12-24T21:15:32+07:00",
+  "duration_min": 470.6,
+  "energy_wh": 312.5,
+  "cost_rp": 531
+ },
+ "standby_wh": 3.08,
+ "cycle_start": "2026-12-25T12:57:26+07:00"
+}
