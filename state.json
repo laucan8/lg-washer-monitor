@@ -1,0 +1,214 @@
+{
+ "device": {
+  "deviceId": "5e1957f9c993cdc74eab72b9843e7f759a2921b5e3094bf7d956d1a750c9708d",
+  "deviceInfo": {
+   "deviceType": "DEVICE_WASHER",
+   "modelName": "F_V8_F___W.A__QEUK",
+   "alias": "Washer",
+   "reportable": true
+  }
+ },
+ "profile": {
+  "errors": [
+   "OVERFILL_ERROR",
+   "UNABLE_TO_LOCK_ERROR",
+   "WATER_LEVEL_SENSOR_ERROR",
+   "WATER_DRAIN_ERROR",
+   "POWER_FAIL_ERROR",
+   "LOCKED_MOTOR_ERROR",
+   "OUT_OF_BALANCE_ERROR",
+   "TEMPERATURE_SENSOR_ERROR",
+   "DOOR_OPEN_ERROR",
+   "WATER_SUPPLY_ERROR"
+  ],
+  "notifications": {
+   "push": [
+    "ERROR_DURING_WASHING",
+    "WASHING_IS_COMPLETE"
+   ]
+  },
+  "properties": {
+   "runState.currentState": {
+    "type": "enum",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": [
+      "REFRESHING",
+      "ERROR",
+      "SLEEP",
+      "PAUSE",
+      "RUNNING",
+      "COOL_DOWN",
+      "SPINNING",
+      "DRYING",
+      "END",
+      "RINSE_HOLD",
+      "INITIAL",
+      "POWER_OFF",
+      "DETECTING",
+      "RESERVED",
+      "RINSING"
+     ]
+    }
+   },
+   "operation.washerOperationMode": {
+    "type": "enum",
+    "mode": [
+     "w"
+    ],
+    "value": {
+     "w": [
+      "START",
+      "STOP",
+      "POWER_OFF",
+      "WAKE_UP"
+     ]
+    }
+   },
+   "detergent.detergentSetting": "NORMAL",
+   "remoteControlEnable.remoteControlEnabled": {
+    "type": "boolean",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": [
+      false,
+      true
+     ]
+    }
+   },
+   "timer.remainHour": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 30,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.remainMinute": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.totalHour": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 30,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.totalMinute": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.relativeHourToStop": {
+    "type": "range",
+    "mode": [
+     "r",
+     "w"
+    ],
+    "value": {
+     "r": {
+      "max": 19,
+      "min": 3,
+      "step": 1,
+      "except": []
+     },
+     "w": {
+      "max": 19,
+      "min": 3,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "timer.relativeMinuteToStop": {
+    "type": "range",
+    "mode": [
+     "r"
+    ],
+    "value": {
+     "r": {
+      "max": 59,
+      "min": 0,
+      "step": 1,
+      "except": []
+     }
+    }
+   },
+   "location.locationName": "MAIN",
+   "cycle.cycleCount": {
+    "type": "number",
+    "mode": [
+     "r"
+    ],
+    "value": null
+   }
+  }
+ },
+ "profile_at": "2027-01-01T17:42:47+07:00",
+ "polls": 66,
+ "cycle_total": 404,
+ "alerted": {
+  "cooldone": "2027-01-01T17:42:47+07:00"
+ },
+ "progress_key": "POWER_OFF|0",
+ "progress_since": "2027-01-02T01:35:02+07:00",
+ "run": "POWER_OFF",
+ "frozen_min": 715.4,
+ "fail_count": 0,
+ "cycle": null,
+ "loop_sensor": {
+  "detect_min": 0.0,
+  "status": "NORMAL",
+  "timer_started": true
+ },
+ "last_poll": "2027-01-02T13:30:23+07:00",
+ "energy_at": "2027-01-02T13:30:23+07:00",
+ "energy_ok": false,
+ "energy_unsupported": true,
+ "last_cycle": {
+  "id": "20270101-0952",
+  "outcome": "dihentikan",
+  "end": "2027-01-02T01:35:02+07:00",
+  "duration_min": 942.1,
+  "energy_wh": 150.0,
+  "cost_rp": 255
+ },
+ "standby_wh": 4.33
+}
